@@ -157,6 +157,71 @@ Creation of AutoScalingGroup requires a launch configuration as it contains the 
 
 To create launch configuration,
 
+Click on Auto Scaling >> Launch Configurations option in the EC2 console
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d80281ad-dbd3-4051-ac88-e3b5a0117eb7)
+
+
+Enter the Launch configuration name as "app-lc"
+
+Select the AMI that we created in the name of "App-server-image"
+
+Select the Instance Type as t2.micro
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/2f69cf5e-2959-4b1d-a5e1-2c16f6de4aa0)
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c7a9e15a-531a-4cbf-83c5-d72a7a4ee5c8)
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b3587c89-ba11-4ecb-9dbb-fba2bc3d0a89)
+
+
+Additional configuration - Optional
+
+ Purchase Spot Instance - Cost would be reduced 90% of on demand price but anytime instance would be recycled without any notice
+
+Monitoring - EC2 detailed monitoring within cloudwatch - It incur charges
+
+EBS - optimized instance - It incur charges
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d850dee4-abe7-4b6d-ad2e-75a1734b654b)
+
+
+Storage (Volumes)
+
+ Volume of the AMI which is attached in the Launch configuration is implicitly attached so that every instance that are created by the AutoScalingGroup would have the same data
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5007f639-aa23-49f7-826e-cde6981b4ad5)
+
+
+
+Security groups
+
+ Enable the security group which should be applied to the instance that is going to be created by the AutoScalingGroup
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/925f5ba1-7f19-4d54-9c57-dd6d39f93958)
+
+
+
+Key pair (login)
+
+Key pair options - Choose an existing key pair
+
+Existing key pair - Select the existing key pair from the list
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/afd63599-c692-48be-b431-40c3cfc65ab1)
+
+Click "Create launch configuration"
+
+
+
+
+ 
+
+
 
 
 
