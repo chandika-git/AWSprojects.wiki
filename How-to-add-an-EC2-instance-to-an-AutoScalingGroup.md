@@ -1,4 +1,4 @@
-This article explains how to add an EC2 instance to an AutoScalingGroup
+This article explains how to add an EC2 instance to an AutoScalingGroup and explains how AutoScalingGroup automatically creates new instance when the running instance is down/terminated by any cause
 
 * Step 1 : Create an EC2 instance "App-server"
 * Step 2 : Create AMI of the instance "App-server-image"
