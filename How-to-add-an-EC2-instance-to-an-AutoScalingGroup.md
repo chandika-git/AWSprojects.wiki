@@ -34,7 +34,8 @@ Add another rule
  Source : Anywhere IPv4 (Other options automatically fills up)
 
 
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a6591c3e-c430-446d-a088-aec5049d6d26)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/56112ede-bde8-4a6f-8e71-f2de9bf41135)
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/227235ab-a80b-48b7-99a3-1557820e1170)
 
