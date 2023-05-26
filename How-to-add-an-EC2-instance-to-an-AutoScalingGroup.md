@@ -120,7 +120,7 @@ By default, 8GB root volume (instance store) is created
 **Click on Launch Instance**
 
 
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/9f01a418-87aa-4feb-92c7-2c13ba116cc3)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/94eaaaaf-a789-4258-b8ab-0c4ee7a8b8cb)
 
 
 The instance "App-server" would be created and in running status
