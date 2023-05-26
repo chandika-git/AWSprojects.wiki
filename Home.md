@@ -18,7 +18,6 @@ This article explains how to add an EC2 instance to an AutoScalingGroup
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c1011b87-7a51-434a-b9b8-d710314c763e)
 
-
 **Enter Security Group name**
 
 **Enter description **
