@@ -154,6 +154,7 @@ AMI's can be seen from the Images >> AMIs option in the EC2 console
 
 Creation of AutoScalingGroup requires a launch configuration as it contains the template of the EC2 instance specification which the AutoScalingGroup is going to create
 
+Launch Configuration is immutable, hence it is not modifiable
 
 To create launch configuration,
 
@@ -215,6 +216,47 @@ Existing key pair - Select the existing key pair from the list
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/afd63599-c692-48be-b431-40c3cfc65ab1)
 
 Click "Create launch configuration"
+
+Launch configuration is created successfully
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/030a3503-621d-4b12-938c-79a849978720)
+
+
+
+# Create AutoScalingGroup "App-asg'
+
+Navigate to EC2 console >> Auto Scaling >> Auto Scaling Groups  >> Create Auto Scaling Group
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/07935a6e-c866-4b5e-ade6-f1ec345e2a22)
+
+
+Enter Auto Scaling group name as "App-sg"
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/75141bcf-c608-492f-b567-813265fffc58)
+
+Click on "Switch to Launch configuration"
+
+
+Under Launch configuration, Select "app-lc"
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c671090c-0a34-4642-972b-3f276425ef14)
+
+Click Next
+
+
+Choose instance launch options
+
+Select Default VPC
+
+Availability Zones and subnets >> Select the AZs in which instances can be created by the AutoScalingGroup
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0ae92c07-e9ee-419c-bed3-b7efd7e46dd3)
+
+
+
+
+
+
 
 
 
