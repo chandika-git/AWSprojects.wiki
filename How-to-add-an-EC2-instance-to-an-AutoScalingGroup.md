@@ -12,23 +12,23 @@ This article explains how to add an EC2 instance to an AutoScalingGroup
 
 ## 1. Create a Security group : SG is instance level firewall to allow only selected ports to enter into the instance
  
-**EC2 console >> Security Group under "Network/Security" >> Click on Create Security Group**
+EC2 console >> Security Group under "Network/Security" >> Click on Create Security Group
 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c1011b87-7a51-434a-b9b8-d710314c763e)
 
 
-**Enter Security Group name**
+Enter Security Group name
 
-**Enter description **
+Enter description
 
-**Select the VPC**
+Select the VPC
 
-**Under Inbound Rule > Click Add rule**
+Under Inbound Rule > Click Add rule
  Type : HTTP, 
  Source : Anywhere IPv4 (Other options automatically fills up)
 
-**Add another rule**
+Add another rule
  Type : HTTPS,
  Source : Anywhere IPv4 (Other options automatically fills up)
 
@@ -38,9 +38,9 @@ This article explains how to add an EC2 instance to an AutoScalingGroup
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/227235ab-a80b-48b7-99a3-1557820e1170)
 
 
-**Under Outbound Rule > All the traffic which goes out of the instance to anywhere (0.0.0.0/0) are allowed**
+Under Outbound Rule > All the traffic which goes out of the instance to anywhere (0.0.0.0/0) are allowed
 
-**Click on Create Security Group**
+Click on Create Security Group
 
 
 ## 2. Create an EC2 instance "App-server"
@@ -54,7 +54,7 @@ This article explains how to add an EC2 instance to an AutoScalingGroup
 
 **Enter the Instance name**
 
-**Select the AMI as Amazon Linux**
+Select the AMI as Amazon Linux
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ab8a67b9-f436-40a2-b985-0361cda3322c)
 
@@ -95,7 +95,7 @@ Auto Assign Public IP - Auto enabled
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/33f7ec91-85be-4e24-aac9-106e4ae80198)
 
 
-Firewall (security groups)
+**Firewall (security groups)**
 
 Enable checkbox "Select existing security group" as we have already created a security group
 
@@ -207,7 +207,7 @@ EBS - optimized instance - It incur charges
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d850dee4-abe7-4b6d-ad2e-75a1734b654b)
 
 
-Storage (Volumes)
+**Storage (Volumes)**
 
  Volume of the AMI which is attached in the Launch configuration is implicitly attached so that every instance that are created by the AutoScalingGroup would have the same data
 
@@ -216,7 +216,7 @@ Storage (Volumes)
 
 
 
-Security groups
+**Security groups**
 
  Enable the security group which should be applied to the instance that is going to be created by the AutoScalingGroup
 
@@ -225,7 +225,7 @@ Security groups
 
 
 
-Key pair (login)
+**Key pair (login)**
 
 Key pair options - Choose an existing key pair
 
