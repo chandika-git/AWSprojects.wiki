@@ -8,6 +8,7 @@ This article explains how to add an EC2 instance to an AutoScalingGroup and expl
 * Step 6 : Terminate instance from EC2 console
 * Step 7 : Understanding how AutoScalingGroup creates the same instance with the AMI provided
 
+
 # Step 1 : Create an EC2 instance "App-server"
 
 ## 1. Create a Security group : SG is instance level firewall to allow only selected ports to enter into the instance
@@ -127,6 +128,7 @@ The instance "App-server" would be created and in running status
 
 
 
+
 # Step 2 : Create AMI of the instance "App-server"
 
 Go to the EC2 console >> Instances
@@ -162,6 +164,7 @@ AMI's can be seen from the Images >> AMIs option in the EC2 console
 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f1dc8178-6d87-4f95-bf44-4427eb2509ee)
+
 
 
 
@@ -244,6 +247,7 @@ Launch configuration is created successfully
 
 
 
+
 # Step 4 : Create AutoScalingGroup "App-asg'
 
 Navigate to EC2 console >> Auto Scaling >> Auto Scaling Groups  >> Create Auto Scaling Group
@@ -274,13 +278,17 @@ Choose instance launch options
 
 Select Default VPC
 
-Availability Zones and subnets >> Select the AZs in which instances can be created by the AutoScalingGroup
 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0ae92c07-e9ee-419c-bed3-b7efd7e46dd3)
 
 
+Availability Zones and subnets >> Select the AZs in which instances can be created by the AutoScalingGroup
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f876ea5e-d57d-421e-9f07-2ac9fc94ded3)
+
 
 
 Load Balancing
@@ -330,6 +338,7 @@ Under Review page, click "Create auto scaling group"
 
 
 
+
 # Step 5 : Attach instance "App-server" to AutoScalingGroup "App-asg'
 
 To attach an existing instance to the AutoScalingGroup, Navigate to EC2 console
@@ -362,6 +371,7 @@ Under "Instance Management", you can see the instance that is attached to AutoSc
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e497b914-a5c5-42e4-bbec-8ad1941578c8)
 
 
+
 # Step 6 : Terminate instance from EC2 console
 
 Now, creating a disaster by terminating the instance that we attached to the AutoScalingGroup. AutoScalingGroup would create a new instance from the AMI mentioned in the launch configuration.
@@ -378,6 +388,7 @@ Click on Terminate on the confirmation page
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/fde16dda-5dc2-4d12-a677-10ed1b931134)
 
 
+
 # Step 7 : Understanding how AutoScalingGroup creates the same instance with the AMI provided
 
 Instance is getting terminated and a new instance is getting created by the AutoScalingGroup.
@@ -391,6 +402,9 @@ Now refreshing the activity section of AutoScalingGroup, we can see 2 new activi
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f17b1c86-e51f-4e07-b476-ab41f74dd6aa)
 
+
+
+Hope the blog is helpful. Thank you. See you again!
 
 
 
