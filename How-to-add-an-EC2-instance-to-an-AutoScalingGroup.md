@@ -4,7 +4,6 @@ This article explains how to add an EC2 instance to an AutoScalingGroup
 * Step 2 : Create AMI of the instance "App-server-image"
 * Step 3 : Create launch configuration "App-lc"
 * Step 4 : Create AutoScalingGroup "App-asg'
-     min, desired = 0, max = 1
 * Step 5 : Attach instance "shopping-app" to AutoScalingGroup "App-asg'
 * Step 6 : Terminate instance from EC2 console
 * Step 7 : Understanding how AutoScalingGroup creates the same instance with the AMI provided
@@ -42,7 +41,7 @@ This article explains how to add an EC2 instance to an AutoScalingGroup
 **Click on Create Security Group**
 
 
-## Step 1 : Create an EC2 instance "App-server"
+## 2. Create an EC2 instance "App-server"
 
 
 **Click on Launch Instance on the EC2 console panel**
@@ -117,7 +116,7 @@ The instance "App-server" would be created and in running status
 
 
 
-# Create AMI of the instance "App-server"
+# Step 2 : Create AMI of the instance "App-server"
 
 Go to the EC2 console >> Instances
 
@@ -150,7 +149,7 @@ AMI's can be seen from the Images >> AMIs option in the EC2 console
 
 
 
-# Create launch configuration "App-lc"
+# Step 3: Create launch configuration "App-lc"
 
 Creation of AutoScalingGroup requires a launch configuration as it contains the template of the EC2 instance specification which the AutoScalingGroup is going to create
 
@@ -223,7 +222,7 @@ Launch configuration is created successfully
 
 
 
-# Create AutoScalingGroup "App-asg'
+# Step 4 : Create AutoScalingGroup "App-asg'
 
 Navigate to EC2 console >> Auto Scaling >> Auto Scaling Groups  >> Create Auto Scaling Group
 
@@ -263,9 +262,68 @@ Health checks
 
 EC2 health checks - Always Enabled
 
-Health check grace period - 120Sec - 
+Health check grace period - 120Sec - The instance that is created during the instance creation and initialization would be delayed for EC2 health check
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/da4332d5-edb6-49b2-ada9-fe3b433910c0)
+
+
+Configure group size and scaling policies - optional
+
+Desired capacity - 0
+Minimum capacity - 0
+Maximum capacity - 1
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/edce8ddd-5f11-4328-a47d-6d223ad63489)
+
+Scaling policies - None
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/72157d40-f395-4f42-a9c0-c5c39deaacef)
+
+Add notifications - Next
+
+Add Tags - Tags has to be added so that instances that are created by AutoScalingGroup
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/76f2dff9-939c-48ff-bd8d-3b8916641843)
+
+Under Review page, click "Create auto scaling group"
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/15f696ea-aa5e-42b2-85cb-879d4030075f)
+
+
+# Step 5 : Attach instance "shopping-app" to AutoScalingGroup "App-asg'
+
+To attach an existing instance to the AutoScalingGroup, Navigate to EC2 console
+
+Select the instance to be added >> Actions >> Instance settings >> Attach to AutoScalingGroup
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/6371319f-5294-4a3b-9749-f72e684ffab1)
+
+AutoScaling Group >> Select the "App-asg" from the drop down
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b88d9545-557d-4fd0-8ae0-16df9e4a946e)
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ad0d7d85-063b-4c92-9b8d-44445bb02e40)
+
+
+Navigate to EC2 console >> AutoScaling Groups >> Click on the "App-asg" 
+
+Under Activity History, you can see the activity of EC2 instance that is attached to AutoScalingGroup
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a5a23f86-b3dd-4ee8-abae-d2899b2eb451)
+
+
+Under "Instance Management", you can see the instance that is attached to AutoScalingGroup
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e497b914-a5c5-42e4-bbec-8ad1941578c8)
+
+
+# Step 6 : Terminate instance from EC2 console
+
+Now, creating a disaster by terminating the instance that we attached to the AutoScalingGroup. AutoScalingGroup would create a new instance from the AMI mentioned in the launch configuration.
+
+
+
 
 
 
