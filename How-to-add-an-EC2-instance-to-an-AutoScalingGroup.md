@@ -1,15 +1,15 @@
 This article explains how to add an EC2 instance to an AutoScalingGroup
 
-* Create an EC2 instance "App-server"
-* Create AMI of the instance "App-server-image"
-* Create launch configuration "App-lc"
-* Create AutoScalingGroup "App-asg'
-*     min, desired = 0, max = 1
-* Attach instance "shopping-app" to AutoScalingGroup "App-asg'
-* Terminate instance from EC2 console
-* Understanding how AutoScalingGroup creates the same instance with the AMI provided
+* Step 1 : Create an EC2 instance "App-server"
+* Step 2 : Create AMI of the instance "App-server-image"
+* Step 3 : Create launch configuration "App-lc"
+* Step 4 : Create AutoScalingGroup "App-asg'
+     min, desired = 0, max = 1
+* Step 5 : Attach instance "shopping-app" to AutoScalingGroup "App-asg'
+* Step 6 : Terminate instance from EC2 console
+* Step 7 : Understanding how AutoScalingGroup creates the same instance with the AMI provided
 
-# * Create an EC2 instance "App-server"
+# Step 1 : Create an EC2 instance "App-server"
 
 ## 1. Create a Security group : SG is instance level firewall to allow only selected ports to enter into the instance
  
@@ -42,7 +42,7 @@ This article explains how to add an EC2 instance to an AutoScalingGroup
 **Click on Create Security Group**
 
 
-## Create an EC2 instance "App-server"
+## Step 1 : Create an EC2 instance "App-server"
 
 
 **Click on Launch Instance on the EC2 console panel**
@@ -251,6 +251,22 @@ Select Default VPC
 Availability Zones and subnets >> Select the AZs in which instances can be created by the AutoScalingGroup
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0ae92c07-e9ee-419c-bed3-b7efd7e46dd3)
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f876ea5e-d57d-421e-9f07-2ac9fc94ded3)
+
+Load Balancing
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ccdf9afb-6e76-4c00-a1fd-0b650de88d13)
+
+
+Health checks
+
+EC2 health checks - Always Enabled
+
+Health check grace period - 120Sec - 
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/da4332d5-edb6-49b2-ada9-fe3b433910c0)
+
 
 
 
