@@ -1,15 +1,15 @@
 This article explains how to add an EC2 instance to an AutoScalingGroup
 
-* Create an EC2 instance "shopping-app"
-* Create AMI of the instance "shopping-app"
-* Create launch configuration "shopping-lc"
-* Create AutoScalingGroup "shopping-asg'
+* Create an EC2 instance "App-server"
+* Create AMI of the instance "App-server"
+* Create launch configuration "App-lc"
+* Create AutoScalingGroup "App-asg'
 *     min, desired = 0, max = 1
-* Attach instance "shopping-app" to AutoScalingGroup "shopping-asg'
+* Attach instance "shopping-app" to AutoScalingGroup "App-asg'
 * Terminate instance from EC2 console
 * Understanding how AutoScalingGroup creates the same instance with the AMI provided
 
-# * Create an EC2 instance "shopping-app"
+# * Create an EC2 instance "App-server"
 
 ## 1. Create a Security group : SG is instance level firewall to allow only selected ports to enter into the instance
  
@@ -40,3 +40,28 @@ This article explains how to add an EC2 instance to an AutoScalingGroup
 **Under Outbound Rule > All the traffic which goes out of the instance to anywhere (0.0.0.0/0) are allowed**
 
 **Click on Create Security Group**
+
+
+## Create an EC2 instance "App-server"
+
+
+**Click on Launch Instance on the EC2 console panel**
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7ab6d1a4-168b-4369-87cf-df3197508b91)
+
+
+**Enter the Instance name**
+
+**Select the AMI as Amazon Linux**
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ab8a67b9-f436-40a2-b985-0361cda3322c)
+
+**Select Instance Type**
+
+t2.micro - which comes under free tier
+
+**Select Key Pair**
+
+Select if you have already. Or Create New key Pair
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a90cb7a0-94ce-4cb4-bc03-2535c777d854)
