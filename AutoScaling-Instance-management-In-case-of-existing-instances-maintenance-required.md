@@ -419,6 +419,65 @@ Do the same for another instance also. Now seeing both the instances in the Auto
 # Step 8 : Standby Instance
 
 
+In this section, we will mark both the instances to standby to understand both are still a part of Auto scaling group but they are not in the monitoring of Auto scaling group
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b4bf2747-dbd9-459c-8c81-a4fbd9a9d560)
+
+
+Select the instance >> Actions >> Instance settings >> Set to standby
+
+Disable "replace instance" >> Set to standby
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/464b38a8-f898-4e7c-9118-f5cd8b4942fc)
+
+
+Instance management section of Auto scaling group shows both the instances as "standby"
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/39970dee-cdae-41c3-aa26-983071f97dda)
+
+We will try to stop and start the instances
+
+Select both the instances >> Instance state >> Stop instance
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/fd4c2532-3b46-452e-be47-96d018a4ac64)
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/2fc5a02e-77a8-434d-a779-b5d72a052be7)
+
+
+Understanding, the instances are still a part of Auto scaling group
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/191fcd37-f7fa-48b2-abd4-bf8cb2e5db4c)
+
+
+Starting the instances
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b42b1790-a8fe-4818-ab85-7a2137086439)
+
+
+Setting both the instances to "InService" from "Standby"
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e39d22b9-b76f-4b83-8cf9-02cfbd4cee15)
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0bd3bb84-26c3-4b77-a00b-ca3f42f5be90)
+
+
+Both the instances are changed to Inservice state.
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/fb5202a4-1836-407e-bf7f-064321ac9cdf)
+
+
+
+
 # Step 9 : Understanding difference between "Detach Instance" & "Standby Instance"
 
 
