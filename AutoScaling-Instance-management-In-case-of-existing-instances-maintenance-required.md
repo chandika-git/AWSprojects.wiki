@@ -109,6 +109,38 @@ I have confirmed that website works fine after the reboot
 
 # Step 2 : Create AMI of the instance
 
+What is AMI ?
+
+AMI is the backup/snapshot of an EC2 instance which includes 
+
+* One or more Amazon Elastic Block Store (Amazon EBS) snapshots, or, for instance-store-backed AMIs, a template for the root volume of the instance (for example, an operating system, an application server, and applications).
+
+* Launch permissions that control which AWS accounts can use the AMI to launch instances.
+
+* A block device mapping that specifies the volumes to attach to the instance when it's launched.
+
+
+To create AMI of an Instance, Select the instance in the instances section >> Actions >> Image and templates >> Create image
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/085e0aac-656b-4686-b6a9-ef3a16656421)
+
+
+Enter the Image name and description
+
+No reboot - Enable - is chosen when you don't need the instance reboot at the time of image creation. By default, AMI creation would stop the instance, take the image of the server and start the instance. This would change the public IP, Public DNS of the instance.
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/507d614d-6710-4250-aec0-bf33c50be501)
+
+Click "Create Image"
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/2aff05e9-142a-4227-8213-515579059d23)
+
+
+You can see the image created under AMIs 
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/86cfa727-da3f-4ac3-a63f-2bc1eb79244f)
+
 
 
 # Step 3 : Create Launch configuration
