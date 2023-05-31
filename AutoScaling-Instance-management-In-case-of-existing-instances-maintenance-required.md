@@ -350,6 +350,25 @@ Now, we are going to terminate the original EC2 instance and increase the Min, M
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/900827d0-a65b-4264-b9b5-19864f4b816b)
 
 
+Now, Increasing the AutoScalingGroups capacity values By clicking on the Edit option
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e1c75a63-abb2-43b2-a96e-cd1f4ba7f34a)
+
+Enter Min = 0, Max = 2, Desired = 2
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ea3c1750-6af9-43c1-845c-ab2f36c27c6d)
+
+
+We can see the 2 new instances in the running state with the name "webserver" as mentioned in the ASG tags.
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/12c766dd-24ff-485d-b181-fd55290bf825)
+
+
+Same 2 instances are under the instance management of ASG
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a4050a47-d995-44a0-98c7-d1e56a767791)
 
 
 # Step 7 : Detach Instance
