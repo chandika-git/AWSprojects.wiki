@@ -24,6 +24,37 @@ Detach instance refers the instance is no more a part of AutoScalingGroup and he
 
 # Step 1 : Create an EC2 instance
 
+Login to AWS management console >> EC2 >> Instances >> Launch Instances
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/50c1cf44-e605-4e26-b03c-b75dbc5d055c)
+
+Enter the Name of the Instance
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f2aeefdf-2e14-4442-acee-a6117ed04d23)
+
+
+AMI as Amazon Linux
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4feed232-168e-4b92-bf82-081609ddd00a)
+
+
+Instance type of t2.micro
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/90fd7a44-8f1f-4331-a061-d98672e93a13)
+
+
+Key pair
+
+Choose an existing keypair if you have any. Otherwise use "create new key pair"
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/34787f21-620d-4f9c-b4a6-f1ab9baf41f9)
+
+Make sure to download the private key in your local and keep it save
+
 
 
 # Step 2 : Create AMI of the instance
