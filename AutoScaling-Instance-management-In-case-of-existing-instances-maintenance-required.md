@@ -343,6 +343,13 @@ Now, you can see the instance under "Instance management" section of the AutoSca
 
 # Step 6 : Terminate the instance manually to understand how AutoScalingGroup manages instances depends on the Min, Max, desired value
 
+Now, we are going to terminate the original EC2 instance and increase the Min, Max, desired values to 2 to understand AutoScalingGroup creates 2 new instances with the AMIs attached in the Launch configuration.
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/90253466-3542-4a38-b4d2-53cce350affa)
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/900827d0-a65b-4264-b9b5-19864f4b816b)
+
+
 
 
 # Step 7 : Detach Instance
