@@ -10,6 +10,7 @@ Detach instance refers the instance is no more a part of AutoScalingGroup and he
 
 2) **Standby Instance** to be rebooted and then reboot the instance. "Standby instance" refers to the instance be a part of AutoScalingGroup and hence deleting the AutoScalingGroup does delete the instance also
 
+Lets see how it can be done.
 
 * Step 1 : Create an EC2 instance
 * Step 2 : Create AMI of the instance
