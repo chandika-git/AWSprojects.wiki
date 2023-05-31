@@ -1,0 +1,19 @@
+This article explains how instances and auto scaling group is managed in case of maintenance/reboot required for existing instances. 
+
+In some situations, we would be required to reboot the instances during kernel updates etc., and many more such situations. In those cases, once an instance is rebooted, autoscaling health check determines the instance as failed and creates new instances as per the desired capacity of the AutoScalingGroup. 
+
+There are 2 ways to handle such situations.
+
+1) **Detach an instance** which required reboot from the AutoScalingGroup, Reduce the desired capacity to 0 (so as to ensure ASG does not create new instance as per desired capacity), then reboot the instance and attach the same instance to the autoscaling group by increasing the desired capacity. Replace instance should be disabled
+
+Detach instance refers the instance is no more a part of AutoScalingGroup and hence deleting the AutoScalingGroup does not have any impact on the detached instance.
+
+2) Mark the instance to be rebooted as **Standby instance** and then reboot the instance. "Standby instance" refers to the instance be a part of AutoScalingGroup and hence deleting the AutoScalingGroup does delete the instance also
+
+
+Step 1 :
+Step 1 :
+Step 1 :
+Step 1 :
+Step 1 :
+
