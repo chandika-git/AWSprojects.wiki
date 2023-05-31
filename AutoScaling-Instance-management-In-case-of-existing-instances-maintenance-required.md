@@ -1,16 +1,16 @@
-This article explains how instances and auto scaling group is managed in case of maintenance/reboot required for existing instances. 
+This article explains how instances and auto scaling group is managed in case of maintenance/reboot required for instances attached under an auto scaling group. 
 
-In some situations, we would be required to reboot the instances during kernel updates etc., and many more such situations. In those cases, once an instance is rebooted, autoscaling health check determines the instance as failed and creates new instances as per the desired capacity of the AutoScalingGroup. 
+In some situations, we would be required to reboot the instances during kernel updates etc., and many such situations. In those cases, once an instance is rebooted, auto scaling health check determines the instance as failed and creates new instances as per the desired capacity of the AutoScalingGroup. 
 
 There are 2 ways to handle such situations.
 
-1) **Detach Instance** which required reboot from the AutoScalingGroup, Reduce the desired capacity to 0 (so as to ensure ASG does not create new instance as per desired capacity), then reboot the instance and attach the same instance to the autoscaling group. Replace instance should be disabled
+1) **Detach Instance** which required reboot from the AutoScalingGroup, ensure the desired capacity to 0 (so as to ensure ASG does not create new instance as per desired capacity), then reboot the instance and attach the same instance to the autoscaling group. Replace instance should be disabled
 
 Detach instance refers the instance is no more a part of AutoScalingGroup and hence deleting the AutoScalingGroup does not have any impact on the detached instance.
 
-2) **Standby Instance** to be rebooted and then reboot the instance. "Standby instance" refers to the instance be a part of AutoScalingGroup and hence deleting the AutoScalingGroup does delete the instance also
+2) **Standby Instance** to be rebooted and then reboot the instance. "Standby instance" refers the instance be a part of AutoScalingGroup still and hence deleting the AutoScalingGroup does delete the instance also. Replace instance should be disabled.
 
-Lets see how it can be done.
+Lets see how this can be done.
 
 * Step 1 : Create an EC2 instance
 * Step 2 : Create AMI of the instance
@@ -29,56 +29,60 @@ Login to AWS management console >> EC2 >> Instances >> Launch Instances
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/50c1cf44-e605-4e26-b03c-b75dbc5d055c)
 
-Enter the Name of the Instance
+Enter the **Name of the Instance**
 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f2aeefdf-2e14-4442-acee-a6117ed04d23)
 
 
-AMI as Amazon Linux
+**AMI** as Amazon Linux
 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4feed232-168e-4b92-bf82-081609ddd00a)
 
 
-Instance type of t2.micro
+**Instance type** as t2.micro
 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/90fd7a44-8f1f-4331-a061-d98672e93a13)
 
 
-Key pair
+**Key pair**
 
 Choose an existing keypair if you have any. Otherwise use "create new key pair"
 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/34787f21-620d-4f9c-b4a6-f1ab9baf41f9)
 
+
 Make sure to download the private key in your local and keep it save
 
 
-Click on Edit option under Network settings to select in which subnet (AZ/datacenter) your instance has to be created
+Click on Edit option under **Network settings** to select in which subnet (AZ/datacenter) your instance has to be created
 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e9e36908-e74c-4107-8902-c465f596a179)
 
+
 I have selected ap-south-1b subnet
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d8783f80-6b2f-4727-9f01-f00802d88fc1)
 
 
-Firewall (security groups) >> Select existing security group >> choose the security group from the drop down
+**Firewall (security groups)** >> Select existing security group >> choose the security group from the drop down
 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4254de50-9be0-4bb5-b331-73b702e04cdc)
 
 
-Configure storage creates 8GB EBS root volume by default. If you want additional volume, click "Add new volume"
+**Configure storage** creates 8GB EBS root volume by default. If you want additional volume, click "Add new volume"
 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5a6fdbd8-7aa5-440f-a42c-e563f62535da)
 
-Under "Advanced details" >> User data >> Enter the set of commands that to be executed automatically after the instance is provisioned
+
+Under **"Advanced details"** >> User data >> Enter the set of commands that has to be executed automatically after the instance is provisioned
 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cddd62a5-37cd-4199-aa7d-575ebe25efca)
@@ -93,9 +97,12 @@ Make a call to the public DNS of the instance and make sure it works.
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/69ffd8c1-e549-469b-8cc1-1ee61053fa56)
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d5a1bd44-af56-4a9a-af9a-313a57223ea3)
 
-**Note **: Reboot the instance and make sure the public DNS works fine after the reboot. This is to ensure when the new instances are created by the AutoScalingGroup with the same Instance AMI, the website works fine.
+
+
+**Note** : Reboot the instance and make sure the public DNS works fine after the reboot. This is to ensure when the new instances are created by the AutoScalingGroup with the same Instance AMI, httpd service is restarted automatically so that the website works fine.
 
 Rebooting the instance via EC2 console or it can be done via the SSH >> reboot command
  
@@ -109,7 +116,7 @@ I have confirmed that website works fine after the reboot
 
 # Step 2 : Create AMI of the instance
 
-What is AMI ?
+**What is AMI ?**
 
 AMI is the backup/snapshot of an EC2 instance which includes 
 
@@ -120,19 +127,22 @@ AMI is the backup/snapshot of an EC2 instance which includes
 * A block device mapping that specifies the volumes to attach to the instance when it's launched.
 
 
-To create AMI of an Instance, Select the instance in the instances section >> Actions >> Image and templates >> Create image
+To create AMI of an Instance, Select the instance in the instances section >> Actions >> Image and templates >> Create Image
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/085e0aac-656b-4686-b6a9-ef3a16656421)
 
 
-Enter the Image name and description
+Enter the **Image name and description**
 
-No reboot - Enable - is chosen when you don't need the instance reboot at the time of image creation. By default, AMI creation would stop the instance, take the image of the server and start the instance. This would change the public IP, Public DNS of the instance.
+**No reboot - Enable** - is chosen when you don't need the instance reboot at the time of image creation. By default, AMI creation would stop the instance, take the image of the server and start the instance. This would change the public IP, Public DNS of the instance.
 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/507d614d-6710-4250-aec0-bf33c50be501)
 
+
 Click "Create Image"
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/2aff05e9-142a-4227-8213-515579059d23)
 
@@ -145,16 +155,17 @@ You can see the image created under AMIs
 
 # Step 3 : Create Launch configuration
 
-Launch configuration is the template/configuration of the EC2 instances that the AutoScalingGroup going to create
+Launch configuration is the template/configuration of the EC2 instances that the AutoScalingGroup is going to create
 
 To create launch configuration,
 
 In the EC2 management console, Click on Launch configuration under Auto Scaling 
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0eea44be-a0b2-4f6d-a9e6-3d689dd75fe7)
 
 
-Enter the Name of the launch configuration
+Enter the **Name** of the launch configuration
 
 Select the AMI to be loaded in to the EC2 instance that the AutoScalingGroup is going to create. You can see the AMI which we created in the name of "webserver" under My AMIs. Select the same
 
@@ -165,18 +176,20 @@ Select the AMI to be loaded in to the EC2 instance that the AutoScalingGroup is 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b01f51c2-f1d1-4285-842a-0f59ff4bd958)
 
 
-Choose the instance type as t2.micro
+**Instance type** as t2.micro
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/40cb27e9-e49f-4670-8c69-7ad7ad9ee6ea)
 
 
-Additional configuration - optional
+**Additional configuration**
 
-**Request Spot Instances** - if the instance that are created by AutoScalingGroup is spot instance, you are going to save money on the billing part. But remember that spot instances are the instances that are created by AWS from the unused compute capacity as per AWS choice when the capacity needed for AWS, the instance would be terminated by AWS anytime and new instance with new IPs would be created. There wont be any prior notice about the interruption in the instances.
+**Request Spot Instances** - If the instance that are created by AutoScalingGroup is spot instance, you are going to save money on the billing part. But remember that spot instances are the instances that are created by AWS from the unused compute capacity as per AWS choice when the capacity needed for AWS, the instance would be terminated by AWS anytime and new instance with new IPs would be created. There wont be any prior notice about the interruption in the instances. Hence you would lose the data. Choose spot instances according to your application's flexibility.
+
 
 **Enable EC2 instance detailed monitoring within CloudWatch**
 
-Choose whether EC2 instances are enabled for detailed or basic monitoring. The default is free, basic monitoring, where instance metrics are available in 5-minute periods. You can enable detailed monitoring, where instance metrics are available in 1-minute periods for an additional charge. After you enable detailed monitoring, when you use this launch configuration, the Auto Scaling group can have associated scaling policies that scale on Amazon EC2 instance metrics with a 1-minute frequency.
+Choose whether EC2 instances are enabled for detailed or basic monitoring. The default is **free, basic monitoring**, where instance metrics are available in 5-minute periods. You can enable **detailed monitoring**, where instance metrics are available in 1-minute periods for an additional charge. After you enable detailed monitoring, when you use this launch configuration, the Auto Scaling group can have associated scaling policies that scale on Amazon EC2 instance metrics with a 1-minute frequency.
+
 
 **Launch as EBS-optimized instance**
 
@@ -186,14 +199,14 @@ EBS-optimized instance would improve the performance of the instance but it woul
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e3aaff1b-06a9-4e54-b758-1cd7af55838b)
 
 
-Storage(volumes)
+**Storage(volumes)**
 
 The snapshot of EBS volume of the original instance "webserver" would be attached
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1f363c49-9fe3-4655-a9cd-5104b0a5cb6c)
 
 
-Security groups 
+**Security groups**
 
 Assign a security group >> Select an existing security group
 
@@ -201,7 +214,7 @@ Assign a security group >> Select an existing security group
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7e22e9a0-eb38-47ac-ba79-ff4c967c0244)
 
 
-Key pair (login)
+**Key pair (login)**
 
 Key pair options >> choose an existing key pair
 
@@ -209,7 +222,9 @@ Existing key pair >> Select the keypair which you have already created and havin
 
 Enable "I acknowledge that I have access to the selected private key file (devops.pem), and that without this file, I won't be able to log into my instance."
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d5a79439-0de1-4cdc-a64c-17dc14e63b51)
+
 
 Click on Create launch configuration
 
@@ -226,9 +241,10 @@ In the EC2 console, click on Auto Scaling Groups >> Create Auto Scaling Group
 
 **Choose launch template or configuration**
 
-Enter the Name of ASG
+Enter the **Name** of ASG
 
-Click on Switch to Launch configuration
+Click on **Switch to Launch configuration**
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c048f710-bc98-4f65-9956-afe0e6a43ce5)
 
@@ -242,12 +258,15 @@ Select the launch configuration in the drop down as "web-app-lc" >> click Next
 
 Select the default VPC
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/906dd852-c27a-43b0-a1ee-4fbf517a90d8)
 
-Availability Zones and subnets
+
+**Availability Zones and subnets**
 
 
 Select the subnets in which ASG can create the instances 
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/71632463-62c1-44fb-a390-f505d0e5552d)
 
@@ -260,19 +279,23 @@ Health check grace period - 120 Sec
 
 Click next
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/06d01511-87bc-484e-9c2b-03434ecd3d73)
 
 
 **Configure group size and scaling policies**
 
-Min capacity, Desired capacity - 0 make sure AutoScalingGroup does not create new instance as we are going to attach an existing instance "webserver" to the AutoScalingGroup
+
+Min capacity, Desired capacity - 0 So that AutoScalingGroup does not create new instance as we are going to attach an existing instance "webserver" to the AutoScalingGroup
+
 
 Max capacity - 1 would allow us to attach an existing instance to the AutoScalingGroup
 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/8cdad429-2bf0-407d-b6c4-b7e4036073c8)
 
-Scaling policies 
+
+**Scaling policies **
 
 Dynamic scaling policy - dynamically resize your Auto Scaling group to meet changes in demand
 
@@ -280,6 +303,7 @@ As of now, choosing None to use static scaling policy
 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a2674797-68fa-4127-ad4a-affdd579c438)
+
 
 **Add notifications**
 
@@ -293,6 +317,7 @@ Click next
 
 Enter the name and value as tags to add to the new instances that the AutoScalingGroup creates so that we can understand the instances which are created by the AutoScalingGroup
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0c275690-aa84-45c9-b93a-f236b31ca328)
 
 
@@ -300,17 +325,19 @@ Enter the name and value as tags to add to the new instances that the AutoScalin
 
 In this page, we can review the AutoscalingGroup configuration and if any section need to be modified, click on edit option on the same section to make changes
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f2cb7d0f-7987-45d5-8798-7fc434b8d480)
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ea69a21f-f40d-4dae-8573-20d065af9048)
+
 
 Click on "Create Auto Scaling Group"
 
 Now we can see the AutoScalingGroup  is created.
 
-Any changes to the AutoScalingGroup can be done using Edit option
+Any changes to the AutoScalingGroup can be done using Edit option. Details section explains the capacity details of AutoScalingGroup 
 
-Details section explains the capacity details of AutoScalingGroup 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d7be2b34-1cda-4947-9ec1-686b49e7dad1)
 
@@ -325,12 +352,15 @@ Instance management section shows the instances that are managed by the AutoScal
 
 To add an existing instance to the AutoScalingGroup, Go to EC2 management console >> Instances >> Select the instance to be attached >> Actions >> Instance settings >> Attach to Auto Scaling group
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/896a0399-675a-462d-8e72-86919028c72c)
 
 
 Select the Auto Scaling Group "web-app-asg"
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1412e58d-cd05-4470-8d01-150acb56cac3)
+
 
 Click Attach
 
@@ -345,16 +375,19 @@ Now, you can see the instance under "Instance management" section of the AutoSca
 
 Now, we are going to terminate the original EC2 instance and increase the Min, Max, desired values to 2 to understand AutoScalingGroup creates 2 new instances with the AMIs attached in the Launch configuration.
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/90253466-3542-4a38-b4d2-53cce350affa)
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/900827d0-a65b-4264-b9b5-19864f4b816b)
 
 
-Now, Increasing the AutoScalingGroups capacity values By clicking on the Edit option
+Now, Increasing the AutoScalingGroups capacity values by clicking on the Edit option
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e1c75a63-abb2-43b2-a96e-cd1f4ba7f34a)
 
+
 Enter Min = 0, Max = 2, Desired = 2
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ea3c1750-6af9-43c1-845c-ab2f36c27c6d)
 
@@ -375,7 +408,7 @@ Same 2 instances are under the instance management of AutoScalingGroup
 
 # Step 7 : Detach Instance
 
-When the instances are needed a reboot, we will detach the instances from the AutoScalingGroup. Now the instances will become independent of the AutoScalingGroup. 
+When the instances are needed a reboot, we can detach the instances from the AutoScalingGroup. Now the instances will become independent of the AutoScalingGroup and at the same time, we need to make sure AutoScalingGroup does not create new instances by choosing disable "replace instances". 
 
 EC2 >> Auto Scaling groups >> web-app-asg
 
@@ -384,33 +417,44 @@ EC2 >> Auto Scaling groups >> web-app-asg
 
 Select the instances under Instance management >> Options >> Detach
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/99a377d7-83fb-44c4-9c20-8afc31e067be)
+
 
 Disable "replace instance", otherwise the new instances would be created by the Auto Scaling group
 
-Now the instances are not part of Auto Scaling groups 
+Now the instances are not a part of Auto Scaling groups 
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/8fdd0181-e6ec-431b-8a78-2f5c44c6737e)
 
 
-But Still we can see the instances in the EC2 console.
+But Still we can see and manage the instances in the EC2 console.
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cf669272-952e-443f-844a-b2757d5fca65)
 
+
 We can reboot the instance and reattach to the Auto Scaling group
+
 
 **Reattaching to the Auto Scaling group**
 
+
 Select the instance >> Actions >> Instance settings >> Attach to Auto Scaling group
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a5b8b0f9-2a67-415b-9383-d765fbf2aa16)
 
+
 Select the Auto Scaling Group >> Attach
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/8c28ec21-419c-4397-b30d-9883ddc05d07)
 
 
 Do the same for another instance also. Now seeing both the instances in the Auto scaling group.
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/489fbd9b-4872-46f6-96a6-cc73f504390a)
 
@@ -419,13 +463,14 @@ Do the same for another instance also. Now seeing both the instances in the Auto
 # Step 8 : Standby Instance
 
 
-In this section, we will mark both the instances to standby to understand both are still a part of Auto scaling group but they are not in the monitoring of Auto scaling group
+In this section, we will mark both the instances to standby to understand both are still a part of Auto scaling group but they are not under the monitoring of Auto scaling group
 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b4bf2747-dbd9-459c-8c81-a4fbd9a9d560)
 
 
 Select the instance >> Actions >> Instance settings >> Set to standby
+
 
 Disable "replace instance" >> Set to standby
 
@@ -438,7 +483,9 @@ Instance management section of Auto scaling group shows both the instances as "s
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/39970dee-cdae-41c3-aa26-983071f97dda)
 
+
 We will try to stop and start the instances
+
 
 Select both the instances >> Instance state >> Stop instance
 
@@ -491,11 +538,15 @@ EC2 >> Auto Scaling groups >> web-app-asg
 
 Select the instance under Instance management >> Options >> Detach
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/95cc098a-8170-4f25-927a-13cc480535a5)
+
 
 Disable "replace instance"
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/eb5e8523-3fca-4166-917b-414d83f3c033)
+
 
 Now, one instance is only the part of Auto Scaling group
 
@@ -509,18 +560,24 @@ EC2 >> Auto Scaling groups >> web-app-asg
 
 Select the instance under Instance management >> Options >> Set to Standby
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d2e0b1dc-8bde-45b2-b86d-cea29d99aefc)
+
 
 Disable "replace instance"
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d54bc8ce-610f-4b3b-9669-847bc7cc349c)
 
+
 The instance set to standby is still present in Auto Scaling group
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b043ebff-8960-464a-99be-90668c97c2af)
 
 
 Both the instances (detached & standby) are present in the EC2 console
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/07278bca-c150-4f69-94e0-34715ab1dc17)
 
@@ -552,7 +609,8 @@ The instance which was detached from the auto scaling group is independent and s
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0805b325-1742-4b7c-a761-8ab2cc6dc252)
 
-Thus, difference between detaching an instance and standby instance is understood and clear.
+
+Thus, difference between detaching an instance and standby instance is understood and clear that detaching would make an instance independent of the auto scaling group and any changes to the auto scaling group would not affect the detached instance. Standby would make the instance to be still a part of the auto scaling group and any changes to the auto scaling group would affect the standby instance
 
 Thanks for your time. See you in the next post !
 
