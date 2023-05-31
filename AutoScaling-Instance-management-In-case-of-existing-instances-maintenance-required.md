@@ -57,6 +57,55 @@ Choose an existing keypair if you have any. Otherwise use "create new key pair"
 Make sure to download the private key in your local and keep it save
 
 
+Click on Edit option under Network settings to select in which subnet (AZ/datacenter) your instance has to be created
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e9e36908-e74c-4107-8902-c465f596a179)
+
+I have selected ap-south-1b subnet
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d8783f80-6b2f-4727-9f01-f00802d88fc1)
+
+
+Firewall (security groups) >> Select existing security group >> choose the security group from the drop down
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4254de50-9be0-4bb5-b331-73b702e04cdc)
+
+
+Configure storage creates 8GB EBS root volume by default. If you want additional volume, click "Add new volume"
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5a6fdbd8-7aa5-440f-a42c-e563f62535da)
+
+Under "Advanced details" >> User data >> Enter the set of commands that to be executed automatically after the instance is provisioned
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cddd62a5-37cd-4199-aa7d-575ebe25efca)
+
+
+Click Launch instance
+
+The instance would be created and shown in the instances section.
+
+Make a call to the public DNS of the instance and make sure it works. 
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/69ffd8c1-e549-469b-8cc1-1ee61053fa56)
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d5a1bd44-af56-4a9a-af9a-313a57223ea3)
+
+**Note **: Reboot the instance and make sure the public DNS works fine after the reboot. This is to ensure when the new instances are created by the AutoScalingGroup with the same Instance AMI, the website works fine.
+
+Rebooting the instance via EC2 console or it can be done via the SSH >> reboot command
+ 
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/fab10ed0-0275-477c-9238-28a9f5be1e98)
+
+
+I have confirmed that website works fine after the reboot
+
+
 
 # Step 2 : Create AMI of the instance
 
