@@ -174,7 +174,7 @@ Additional configuration - optional
 
 **Request Spot Instances** - if the instance that are created by AutoScalingGroup is spot instance, you are going to save money on the billing part. But remember that spot instances are the instances that are created by AWS from the unused compute capacity as per AWS choice when the capacity needed for AWS, the instance would be terminated by AWS anytime and new instance with new IPs would be created. There wont be any prior notice about the interruption in the instances.
 
-**Enable EC2 instance detailed monitoring within CloudWatch **
+**Enable EC2 instance detailed monitoring within CloudWatch**
 
 Choose whether EC2 instances are enabled for detailed or basic monitoring. The default is free, basic monitoring, where instance metrics are available in 5-minute periods. You can enable detailed monitoring, where instance metrics are available in 1-minute periods for an additional charge. After you enable detailed monitoring, when you use this launch configuration, the Auto Scaling group can have associated scaling policies that scale on Amazon EC2 instance metrics with a 1-minute frequency.
 
@@ -216,6 +216,110 @@ Click on Create launch configuration
 
 # Step 4 : Create AutoScalingGroup (Min=0, Desired=0, Max=1)
 
+To create AutoScalingGroup,
+
+In the EC2 console, click on Auto Scaling Groups >> Create Auto Scaling Group
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a75cd03c-7dc6-4472-888f-91c032c844d9)
+
+
+**Choose launch template or configuration**
+
+Enter the Name of ASG
+
+Click on Switch to Launch configuration
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c048f710-bc98-4f65-9956-afe0e6a43ce5)
+
+
+Select the launch configuration in the drop down as "web-app-lc" >> click Next
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ec602bfb-9fbb-4429-a076-d889be7baa7b)
+
+
+**Choose instance launch options**
+
+Select the default VPC
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/906dd852-c27a-43b0-a1ee-4fbf517a90d8)
+
+Availability Zones and subnets
+
+
+Select the subnets in which ASG can create the instances 
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/71632463-62c1-44fb-a390-f505d0e5552d)
+
+
+**Configure advanced options**
+
+Load balancing >> No load balancer
+
+Health check grace period - 120 Sec
+
+Click next
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/06d01511-87bc-484e-9c2b-03434ecd3d73)
+
+
+**Configure group size and scaling policies**
+
+Min capacity, Desired capacity - 0 make sure AutoScalingGroup does not create new instance as we are going to attach an existing instance "webserver" to the AutoScalingGroup
+
+Max capacity - 1 would allow us to attach an existing instance to the AutoScalingGroup
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/8cdad429-2bf0-407d-b6c4-b7e4036073c8)
+
+Scaling policies 
+
+Dynamic scaling policy - dynamically resize your Auto Scaling group to meet changes in demand
+
+As of now, choosing None to use static scaling policy
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a2674797-68fa-4127-ad4a-affdd579c438)
+
+**Add notifications**
+
+Click next
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/527b2181-4118-4ba3-ae6c-40387b816ae1)
+
+
+**Add tags**
+
+Enter the name and value as tags to add to the new instances that the AutoScalingGroup creates so that we can understand the instances which are created by the AutoScalingGroup
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0c275690-aa84-45c9-b93a-f236b31ca328)
+
+
+**Review**
+
+In this page, we can review the AutoscalingGroup configuration and if any section need to be modified, click on edit option on the same section to make changes
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f2cb7d0f-7987-45d5-8798-7fc434b8d480)
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ea69a21f-f40d-4dae-8573-20d065af9048)
+
+Click on "Create Auto Scaling Group"
+
+Now we can see the AutoScalingGroup  is created.
+
+Any changes to the AutoScalingGroup can be done using Edit option
+
+Details section explains the capacity details of AutoScalingGroup 
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d7be2b34-1cda-4947-9ec1-686b49e7dad1)
+
+
+Instance management section shows the instances that are managed by the AutoScalingGroup 
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/9c4664c1-a631-44c5-9769-64cc2becbd45)
+
 
 # Step 5 : Add the Instance to the AutoScalingGroup 
 
@@ -234,3 +338,4 @@ Click on Create launch configuration
 # Step 9 : Understanding difference between "Detach Instance" & "Standby Instance"
 
 
+****
