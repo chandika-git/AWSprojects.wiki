@@ -368,7 +368,8 @@ We can see the 2 new instances in the running state with the name "webserver" as
 Same 2 instances are under the instance management of ASG
 
 
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a4050a47-d995-44a0-98c7-d1e56a767791)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ad320a4b-f034-4dae-904d-80a0147c18c2)
+
 
 
 # Step 7 : Detach Instance
