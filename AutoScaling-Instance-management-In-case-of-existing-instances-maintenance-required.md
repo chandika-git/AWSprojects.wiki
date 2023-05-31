@@ -295,7 +295,7 @@ Max capacity - 1 would allow us to attach an existing instance to the AutoScalin
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/8cdad429-2bf0-407d-b6c4-b7e4036073c8)
 
 
-**Scaling policies **
+**Scaling policies**
 
 Dynamic scaling policy - dynamically resize your Auto Scaling group to meet changes in demand
 
