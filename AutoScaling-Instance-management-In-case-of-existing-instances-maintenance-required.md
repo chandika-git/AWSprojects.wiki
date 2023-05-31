@@ -4,7 +4,7 @@ In some situations, we would be required to reboot the instances during kernel u
 
 There are 2 ways to handle such situations.
 
-1) **Detach Instance** which required reboot from the AutoScalingGroup, Reduce the desired capacity to 0 (so as to ensure ASG does not create new instance as per desired capacity), then reboot the instance and attach the same instance to the autoscaling group by increasing the desired capacity. Replace instance should be disabled
+1) **Detach Instance** which required reboot from the AutoScalingGroup, Reduce the desired capacity to 0 (so as to ensure ASG does not create new instance as per desired capacity), then reboot the instance and attach the same instance to the autoscaling group. Replace instance should be disabled
 
 Detach instance refers the instance is no more a part of AutoScalingGroup and hence deleting the AutoScalingGroup does not have any impact on the detached instance.
 
