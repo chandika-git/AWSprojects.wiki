@@ -323,6 +323,23 @@ Instance management section shows the instances that are managed by the AutoScal
 
 # Step 5 : Add the Instance to the AutoScalingGroup 
 
+To add an existing instance to the AutoScalingGroup, Go to EC2 management console >> Instances >> Select the instance to be attached >> Actions >> Instance settings >> Attach to Auto Scaling group
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/896a0399-675a-462d-8e72-86919028c72c)
+
+
+Select the Auto Scaling Group "web-app-asg"
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1412e58d-cd05-4470-8d01-150acb56cac3)
+
+Click Attach
+
+Now, you can see the instance under "Instance management" section of the AutoScalingGroup "web-app-asg"
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4aee50a8-0545-4ece-8e48-250d332cb7c0)
+
+
 
 # Step 6 : Terminate the instance manually to understand how AutoScalingGroup manages instances depends on the Min, Max, desired value
 
