@@ -383,13 +383,14 @@ Now, we are going to terminate the original EC2 instance and increase the Min, M
 
 Now, Increasing the AutoScalingGroups capacity values by clicking on the Edit option
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e1c75a63-abb2-43b2-a96e-cd1f4ba7f34a)
 
 
-Enter Min = 0, Max = 2, Desired = 2
+Enter Min = 2, Max = 2, Desired = 2
 
 
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ea3c1750-6af9-43c1-845c-ab2f36c27c6d)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/9bb6646b-7e16-4c89-a304-f7c2c22c4fd0)
 
 
 We can see the 2 new instances in the running state with the name "webserver" as mentioned in the AutoScalingGroup tags.
@@ -458,6 +459,10 @@ Do the same for another instance also. Now seeing both the instances in the Auto
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/489fbd9b-4872-46f6-96a6-cc73f504390a)
 
+
+**Other Use cases**
+
+When client no more needs Auto scaling group but still require the instances under the Auto scaling group. In such cases, we can detach the instances and remove the auto scaling group
 
 
 # Step 8 : Standby Instance
