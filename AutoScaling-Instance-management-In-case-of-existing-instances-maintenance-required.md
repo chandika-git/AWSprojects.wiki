@@ -480,5 +480,47 @@ Both the instances are changed to Inservice state.
 
 # Step 9 : Understanding difference between "Detach Instance" & "Standby Instance"
 
+In this section, we will change one instance to detach and one instance to standby to understand that _deleting the Auto scaling group would_,
+
+* Remove the instance in **standby state** as it is a part of Auto scaling group
+* **Detached instance** would still present in EC2 console as an independent one
+
+**One instance to detach**
+
+EC2 >> Auto Scaling groups >> web-app-asg 
+
+Select the instance under Instance management >> Options >> Detach
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/95cc098a-8170-4f25-927a-13cc480535a5)
+
+Disable "replace instance"
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/eb5e8523-3fca-4166-917b-414d83f3c033)
+
+Now, one instance is only the part of Auto Scaling group
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f872218d-4204-4519-8dff-3cc0302f94ae)
+
+
+
+**One instance to standby**
+
+EC2 >> Auto Scaling groups >> web-app-asg 
+
+Select the instance under Instance management >> Options >> Set to Standby
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d2e0b1dc-8bde-45b2-b86d-cea29d99aefc)
+
+Disable "replace instance"
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d54bc8ce-610f-4b3b-9669-847bc7cc349c)
+
+The instance set to standby is still present in Auto Scaling group
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b043ebff-8960-464a-99be-90668c97c2af)
+
+
+
+
 
 ****
