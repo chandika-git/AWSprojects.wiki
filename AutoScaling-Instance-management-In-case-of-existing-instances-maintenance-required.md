@@ -359,20 +359,60 @@ Enter Min = 0, Max = 2, Desired = 2
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ea3c1750-6af9-43c1-845c-ab2f36c27c6d)
 
 
-We can see the 2 new instances in the running state with the name "webserver" as mentioned in the ASG tags.
-
-
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/12c766dd-24ff-485d-b181-fd55290bf825)
-
-
-Same 2 instances are under the instance management of ASG
+We can see the 2 new instances in the running state with the name "webserver" as mentioned in the AutoScalingGroup tags.
 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ad320a4b-f034-4dae-904d-80a0147c18c2)
 
 
+Same 2 instances are under the instance management of AutoScalingGroup 
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/dacbbfbd-67bc-44ac-9abb-3fa8e6925a39)
+
+
+
 
 # Step 7 : Detach Instance
+
+When the instances are needed a reboot, we will detach the instances from the AutoScalingGroup. Now the instances will become independent of the AutoScalingGroup. 
+
+EC2 >> Auto Scaling groups >> web-app-asg
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5189e232-1a1c-43b3-9921-29d46314c37f)
+
+
+Select the instances under Instance management >> Options >> Detach
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/99a377d7-83fb-44c4-9c20-8afc31e067be)
+
+Disable "replace instance", otherwise the new instances would be created by the Auto Scaling group
+
+Now the instances are not part of Auto Scaling groups 
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/8fdd0181-e6ec-431b-8a78-2f5c44c6737e)
+
+
+But Still we can see the instances in the EC2 console.
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cf669272-952e-443f-844a-b2757d5fca65)
+
+We can reboot the instance and reattach to the Auto Scaling group
+
+**Reattaching to the Auto Scaling group**
+
+Select the instance >> Actions >> Instance settings >> Attach to Auto Scaling group
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a5b8b0f9-2a67-415b-9383-d765fbf2aa16)
+
+Select the Auto Scaling Group >> Attach
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/8c28ec21-419c-4397-b30d-9883ddc05d07)
+
+
+Do the same for another instance also. Now seeing both the instances in the Auto scaling group.
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/489fbd9b-4872-46f6-96a6-cc73f504390a)
 
 
 
