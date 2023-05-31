@@ -520,7 +520,40 @@ The instance set to standby is still present in Auto Scaling group
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b043ebff-8960-464a-99be-90668c97c2af)
 
 
+Both the instances (detached & standby) are present in the EC2 console
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/07278bca-c150-4f69-94e0-34715ab1dc17)
 
 
+We are going to delete the Auto scaling group "web-app-asg"
+
+EC2 >> Auto Scaling groups
+
+Select "web-app-asg" >> Click Delete
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c2819a7d-4aa3-49b9-a780-f0b0d63e130f)
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/05a757ff-94ab-4749-913d-778ad6e66580)
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b8416cbe-17ab-49dc-a5e6-868965f4dfc1)
+
+
+The instance which was set to standby is terminated as the auto scaling group is deleted.
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/11d3c2c0-5956-4e9a-826d-385f40179a73)
+
+
+The instance which was detached from the auto scaling group is independent and still exist in the EC2 console.
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0805b325-1742-4b7c-a761-8ab2cc6dc252)
+
+Thus, difference between detaching an instance and standby instance is understood and clear.
+
+Thanks for your time. See you in the next post !
 
 ****
