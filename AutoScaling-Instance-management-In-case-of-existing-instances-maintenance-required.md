@@ -145,6 +145,74 @@ You can see the image created under AMIs
 
 # Step 3 : Create Launch configuration
 
+Launch configuration is the template/configuration of the EC2 instances that the AutoScalingGroup going to create
+
+To create launch configuration,
+
+In the EC2 management console, Click on Launch configuration under Auto Scaling 
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0eea44be-a0b2-4f6d-a9e6-3d689dd75fe7)
+
+
+Enter the Name of the launch configuration
+
+Select the AMI to be loaded in to the EC2 instance that the AutoScalingGroup is going to create. You can see the AMI which we created in the name of "webserver" under My AMIs. Select the same
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ece5750f-f53e-46a3-87af-451128d23e62)
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b01f51c2-f1d1-4285-842a-0f59ff4bd958)
+
+
+Choose the instance type as t2.micro
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/40cb27e9-e49f-4670-8c69-7ad7ad9ee6ea)
+
+
+Additional configuration - optional
+
+**Request Spot Instances** - if the instance that are created by AutoScalingGroup is spot instance, you are going to save money on the billing part. But remember that spot instances are the instances that are created by AWS from the unused compute capacity as per AWS choice when the capacity needed for AWS, the instance would be terminated by AWS anytime and new instance with new IPs would be created. There wont be any prior notice about the interruption in the instances.
+
+**Enable EC2 instance detailed monitoring within CloudWatch **
+
+Choose whether EC2 instances are enabled for detailed or basic monitoring. The default is free, basic monitoring, where instance metrics are available in 5-minute periods. You can enable detailed monitoring, where instance metrics are available in 1-minute periods for an additional charge. After you enable detailed monitoring, when you use this launch configuration, the Auto Scaling group can have associated scaling policies that scale on Amazon EC2 instance metrics with a 1-minute frequency.
+
+**Launch as EBS-optimized instance**
+
+EBS-optimized instance would improve the performance of the instance but it would cost additional
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e3aaff1b-06a9-4e54-b758-1cd7af55838b)
+
+
+Storage(volumes)
+
+The snapshot of EBS volume of the original instance "webserver" would be attached
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1f363c49-9fe3-4655-a9cd-5104b0a5cb6c)
+
+
+Security groups 
+
+Assign a security group >> Select an existing security group
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7e22e9a0-eb38-47ac-ba79-ff4c967c0244)
+
+
+Key pair (login)
+
+Key pair options >> choose an existing key pair
+
+Existing key pair >> Select the keypair which you have already created and having the private key of the same in your local
+
+Enable "I acknowledge that I have access to the selected private key file (devops.pem), and that without this file, I won't be able to log into my instance."
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d5a79439-0de1-4cdc-a64c-17dc14e63b51)
+
+Click on Create launch configuration
+
 
 # Step 4 : Create AutoScalingGroup (Min=0, Desired=0, Max=1)
 
