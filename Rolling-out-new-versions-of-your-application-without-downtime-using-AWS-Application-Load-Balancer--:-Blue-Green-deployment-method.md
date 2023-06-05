@@ -641,7 +641,7 @@ The instances of the auto scaling group are attached to the target group now.
 ![image](https://github.com/chandika-git/test1/assets/97661137/d27727d7-374d-45dd-b7fb-c59bda52524f)
 
 
-# Step 12 : Forwarding % of traffic to version2 target group "app-version2-tg" using ALB rules
+# Step 12 : Forwarding 100% of traffic to new target group (app-version2-tg) using ALB rules
 
 **EC2 console >> Load Balancers >> Click on app-alb**
 
@@ -674,7 +674,11 @@ This allows the ALB to forward 100% of the traffic to app-version2-tg target gro
 
 Click the **tick** to save the rule
 
-![image](https://github.com/chandika-git/test1/assets/97661137/2d80b732-1fd9-4799-a8c3-3118f0488b39)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/309b80af-c6e2-4638-a8ef-c285a7346660)
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/733ef6cb-9f09-475e-8f60-f363cfad3382)
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b2558a0a-d8a2-49d4-b1e8-de7423df84a2)
 
 The website/application shopping.chandika.tech is served fully by app-version2-tg target group and not by app-version1-tg target group as in the screenshot
 
@@ -685,8 +689,7 @@ The website/application shopping.chandika.tech is served fully by app-version2-t
 
 All other requests having host header other than shopping.chandika.tech are served with "Site Not Found" fixed response.
 
-![image](https://github.com/chandika-git/test1/assets/97661137/c8cf2199-f790-4af2-9924-503ad9fce8d7)
-![image](https://github.com/chandika-git/test1/assets/97661137/5b22174b-c3bb-427f-b9ef-d93ef263418a)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f193167f-666b-4226-9811-fec7964a482e)
 ![image](https://github.com/chandika-git/test1/assets/97661137/153478eb-37c5-4555-833e-9e97eee662d6)
 
 
@@ -697,13 +700,10 @@ All other requests having host header other than shopping.chandika.tech are serv
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f94cd6eb-fb51-4dc3-ad59-bf69e3b90aa9)
 
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/309b80af-c6e2-4638-a8ef-c285a7346660)
 
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/733ef6cb-9f09-475e-8f60-f363cfad3382)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b2558a0a-d8a2-49d4-b1e8-de7423df84a2)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cd6b4185-f182-4bef-b056-535aac35f625)
 
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f193167f-666b-4226-9811-fec7964a482e)
+
 
 For a **cost effective solution**, reduce the auto scaling group version1's (app-version1-asg) capacity to 0. When there is a revert needed to version 1, we can increase the capacity to the need so the auto scaling group 1(app-version1-asg) will launch new instances from the launch configuration 1(app-version1-lc).
 
