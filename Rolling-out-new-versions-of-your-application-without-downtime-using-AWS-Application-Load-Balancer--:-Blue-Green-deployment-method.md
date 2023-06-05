@@ -700,7 +700,25 @@ All other requests having host header other than shopping.chandika.tech are serv
 
 For a **cost effective solution**, reduce the auto scaling group version1's (app-version1-asg) capacity to 0. When there is a revert needed to version 1, we can increase the capacity to the need so the auto scaling group 1(app-version1-asg) will launch new instances from the launch configuration 1(app-version1-lc).
 
-### Disadvantages of using Blue/Green Deployment method :
+
+# Advantages & Disadvantages of Blue/Green Deployments
+
+Advantages:
+
+* Debugging: In Blue-green deployment, rollbacks always leave the failed deployment intact for analysis.
+* Zero-downtime: no downtime means that we can make releases at any time. There is no need to wait for maintenance windows.
+* Instant switch: users are switched to another environment instantaneously.
+* Instant rollback: we can easily go back to the previous version in an instant.
+* Replacement: we can easily switch to the other environment if a data center containing our live environment goes down. This will work as long we have had the precaution of not putting blue and green on the same availability zone.
+
+Disadvantages:
+
+* Data Migration: database migrations are harder, even to the point of being a showstopper. Databases schema changes must be forward and backwards compatible. We may need to move back and forth between the old and new versions
+* Sudden Delays: If users are suddenly switched to a new environment, they might experience some slowness
+* Expenses: Compared to other methods, the blue-green deployments are more expensive. Provisioning infrastructure on-demand helps. But when we’re making several scaled-out deployments per day, the costs can snowball
+* Time & Effort: setting up the blue-green deployment process takes time and effort. The process is complex and has a great deal of responsibility. We may need to do many iterations before we get it working right
+* Handling transactions: while switching the environment, some user transactions will get interrupted
+* Shared services: databases and other shared services can leak information between blue and green. This could break the isolation rule and interfere with the deployment
 
 
 In this blog, we learned about how to deploy application's new versions without downtime, without affecting the performance ensuring user satisfaction. 
