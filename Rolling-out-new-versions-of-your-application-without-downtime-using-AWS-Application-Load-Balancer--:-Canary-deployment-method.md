@@ -8,7 +8,7 @@ The purpose of a canary deployment is to reduce the risk of deploying a new vers
 
 **1. Deploying the new version of your software to a subset of your infrastructure, to which no users are routed**
 
-Here, Application Load Balancer is used as router which routes the users to the application
+Here, Application Load Balancer is used as router which routes the users to the application hosted instances (target groups)
 
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/b5c3bfd1-57ec-41eb-8bed-c236392d9b9d)
