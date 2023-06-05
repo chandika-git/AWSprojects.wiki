@@ -4,9 +4,15 @@ In this section, we will learn how to deploy new releases/updates of your applic
 
 A blue/green deployment is a deployment strategy in which you create two separate, but identical environments. One environment (blue) is running the current application version and one environment (green) is running the new application version. Using a blue/green deployment strategy increases application availability and reduces deployment risk by simplifying the rollback process if a deployment fails. Once testing has been completed on the green environment, live application traffic is directed to the green environment and the blue environment is deprecated.
 
+In the image, we have two production environments, Blue and Green. The Blue environment is one where current (let's say version 1) of the application is running and is live as well. All the traffic of the application is directed to Blue by Router or load balancer (as per the infra set up). Meanwhile, version 2 of the application is deployed and tested on Green Environment.
 
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c8b01d35-9ca8-4733-8398-913e065b61f9)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e55af468-b9df-4cfe-971a-eaa32b51044c)
 
+Currently, at this stage, we can refer to Blue environment as Live and Green as idle or at staging state.
+
+Once the code for version 2 is tested and ready to be live for production, we redirect the traffic from Blue Environment to Green Environment, making Green as Live and Blue as a staging environment. If any problem is detected with the Infrastructure or application after version 2 is made live, we can roll back to the previous version just by swapping the environment.
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/92118c14-a05a-4572-ade3-8544a462613b)
 
 
 Lets see how this can be done.
