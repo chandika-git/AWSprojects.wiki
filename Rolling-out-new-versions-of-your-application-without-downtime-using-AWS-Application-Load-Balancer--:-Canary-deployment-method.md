@@ -690,6 +690,8 @@ app-version2-tg : 1 (10%)
 
 This allows the ALB to forward 90% of the traffic to app-version1-tg target group and 10% of the traffic to  app-version2-tg target group.
 
+For example, if you specify two target groups, each with a weight of 10, each target group receives half the requests. If you specify two target groups, one with a weight of 10 and the other with a weight of 20, the target group with a weight of 20 receives twice as many requests as the other target group.
+
 Click the **tick** to save the rule
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/2d80b732-1fd9-4799-a8c3-3118f0488b39)
@@ -708,6 +710,9 @@ All other requests having host header other than shopping.chandika.tech are serv
 
 
 # Step 13 : Enabling group level stickiness
+
+To ensure that sticky sessions are honored, enable target group stickiness for the rule. When the load balancer first routes a request to a weighted target group, it generates a cookie named AWSALBTG that encodes information about the selected target group, encrypts the cookie, and includes the cookie in the response to the client. The client should include the cookie that it receives in subsequent requests to the load balancer. When the load balancer receives a request that matches a rule with target group stickiness enabled and contains the cookie, the request is routed to the target group specified in the cookie.
+
 
 Some applications use **session cookies** in order to remember a specific user's session info. In such cases, the server which served the first request would need to serve the subsequent request for better user experience. We can leverage the use of group level stickiness to serve the same user(session) by the same target group for a fixed period of time which we mention in the group level stickiness.
 
