@@ -697,7 +697,33 @@ All other requests having host header other than shopping.chandika.tech are serv
 
 # Step 13 : Enabling group level stickiness
 
+Some applications use session cookies in order to remember a specific user's session info. In such cases, the server which served the first request would need to serve the subsequent request for better user experience. We can leverage the use of group level stickiness to serve the same user(session) by the same target group for a fixed period of time which we mention in the group level stickiness.
+
+EC2 console >> Load Balancers >> Click on app-alb
+
+Under Listener tab >> Choose HTTPS:443 listener >> Actions >> Manage rules
+
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/325c3f35-4543-4c12-9a51-a6cdbd2f2fda)
+
+
+Click on edit (pencil icon) option under THEN >> Forward to where IF = Host is shopping.chandika.tech
+
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/5d3d303a-3c50-4e89-9279-3368396eaab4)
+
+Click on Group-level stickiness
+
+Enable up to 1 hours or any value as per your requirement. 
+This will enable the target group to remember the user's session data for an hour.
+
+Click on the tick to save >> Update
+
 ![image](https://github.com/chandika-git/test1/assets/97661137/c6a39af0-3727-410c-80fd-552a3ef0c9df)
 ![image](https://github.com/chandika-git/test1/assets/97661137/83d24d3a-3d3f-494b-9fbd-a478c91742b8)
+
+After monitoring the new version's performance, you can slowly increase the weightage to 50:50 for target group 1 (version1 application) and target group 2 (version2 application). Then, increase the weightage to 90:10 so 90% of the traffic would be forwarded to version 2 instances and 10% traffic would be forwarded to version 1 instances. If application is flawless, bug free, performance of the application is satisfied and peak traffic to the version 2 application is handled properly by the target group, we can change the weightage 100% for target group 2 completely. So that all the users will make use of the new version release. 
+
+In this blog, we learned about how to deploy application's new versions without downtime, without affecting the performance ensuring user satisfaction. 
+
+Thank you. Hope the post is useful ! See you again !!
