@@ -682,23 +682,11 @@ Click the **tick** to save the rule
 
 The website/application shopping.chandika.tech is served fully by app-version2-tg target group and not by app-version1-tg target group as in the screenshot
 
-![image](https://github.com/chandika-git/test1/assets/97661137/9632558d-1345-4220-8822-2ef2d489b3e3)
-![image](https://github.com/chandika-git/test1/assets/97661137/2f6a9f82-d07d-4840-882a-742f5935175d)
-
-
 
 All other requests having host header other than shopping.chandika.tech are served with "Site Not Found" fixed response.
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f193167f-666b-4226-9811-fec7964a482e)
 ![image](https://github.com/chandika-git/test1/assets/97661137/153478eb-37c5-4555-833e-9e97eee662d6)
-
-
-
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/6a84dd41-53ea-43ec-8282-4f52dc57f87c)
-
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/916d3bd6-051b-4cf0-b159-d3baf30f6544)
-
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f94cd6eb-fb51-4dc3-ad59-bf69e3b90aa9)
 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cd6b4185-f182-4bef-b056-535aac35f625)
