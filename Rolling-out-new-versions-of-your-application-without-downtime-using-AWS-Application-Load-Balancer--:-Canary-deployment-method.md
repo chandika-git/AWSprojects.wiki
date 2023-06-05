@@ -596,35 +596,33 @@ A Target group tells a load balancer where to direct traffic to : EC2 instances,
 ![image](https://github.com/chandika-git/test1/assets/97661137/e3345cbe-b0cf-46a8-a8d1-51fa9255f39e)
 ![image](https://github.com/chandika-git/test1/assets/97661137/59913ee2-b1c4-4f49-bb35-ec69e6de13ec)
 
-Provide the Target group name : app-version1-tg
-Protocol : HTTP
-Port : By default, a load balancer routes requests to its targets using the protocol and port number that you specified when you created the target group. Instance Port : 80
+**Target group name** : app-version2-tg
+**Protocol** : HTTP
+**Port** : By default, a load balancer routes requests to its targets using the protocol and port number that you specified when you created the target group. Instance Port : 80
 
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/a28bdd17-4a97-4151-bc86-1030dfee5ce0)
 
 
-**Health checks** : The associated load balancer periodically sends requests, per the settings provided, to the registered targets to test their status
+Health checks : The associated load balancer periodically sends requests, per the settings provided, to the registered targets to test their status
 
-Health check protocol : HTTP
-Health check path : /index.php
+**Health check protocol** : HTTP
+**Health check path** : /index.php
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/2f9d7b50-f31f-4946-809c-6ed1e78aa836)
 
 
 **Advanced health check settings**
 
-Healthy threshold : 2
+**Healthy threshold** : 2 (It is the number of consecutive health checks successes required before considering an unhealthy target healthy)
 
-It is the number of consecutive health checks successes required before considering an unhealthy target healthy
+**Unhealthy threshold** : 2 (It is the number of consecutive health check failures required before considering a target unhealthy)
 
-Unhealthy threshold : 2 It is the number of consecutive health check failures required before considering a target unhealthy.
+**Timeout** : 5 seconds (It is the amount of time, in seconds, during which no response means a failed health check)
 
-Timeout : 5 seconds It is the amount of time, in seconds, during which no response means a failed health check.
+**Interval** : 30 seconds (It is the approximate amount of time between health checks of an individual target)
 
-Interval : 30 seconds It is the approximate amount of time between health checks of an individual target
-
-Success codes :200 The HTTP codes to use when checking for a successful response from a target. You can specify multiple values (for example, "200,202") or a range of values (for example, "200-299").
+**Success codes** : 200
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/48b39b2e-b9d7-47f9-9a73-d21577ec7c1f)
 
@@ -635,7 +633,7 @@ Success codes :200 The HTTP codes to use when checking for a successful response
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/4cee15ca-25d1-42f6-aa46-9946530834ea)
 
-Click on Create Target Group. A Target Group with name "app-version2-tg" will be created. Select the target group "app-version2-tg" from the list, you can see no targets under "Registered targets"
+Click on Create Target Group. A Target Group with name "app-version2-tg" will be created. Select the target group "app-version2-tg" from the list, you can see **no targets** under "Registered targets"
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/4fac50ae-58de-4894-8669-b1f3a2a2b870)
 
@@ -644,22 +642,17 @@ Click on Create Target Group. A Target Group with name "app-version2-tg" will be
 
 # Step 11 : Attach Auto Scaling Group to Target Group
 
-In the EC2 management console, Click on Auto scaling Group. Select the Auto scaling Group "app-version1-asg" >> Edit
+**EC2 management console >> Auto scaling Group >> Select the Auto scaling Group "app-version2-asg" >> Edit**
 
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/07c3ade1-437d-4e92-bbf4-8e9b224c1151)
 
 
-Under Load balancing option, select "Application, Network or Gateway Load Balancer target groups" and select the Target group we created "app-version2-tg" and click on update.
+Under **Load balancing** option, select "Application, Network or Gateway Load Balancer target groups" and select the Target group we created "app-version2-tg" and click on update.
 
 
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/4e6d7fca-5e15-4d7e-8415-a19de2907cdd)
-
-Under Tags, Key : Name, Value : version2 - So that the instances created by  the asg have the name tag "version2" to identify them easily
-We can also add additional tags such as project : projectname, Env : Dev/prod etc
-
-![image](https://github.com/chandika-git/test1/assets/97661137/5142ac0f-ca62-4bde-8db5-cd15ba37c69f)
 
 The instances of the auto scaling group are attached to the target group now. 
 
@@ -668,31 +661,36 @@ The instances of the auto scaling group are attached to the target group now.
 
 # Step 12 : Forwarding % of traffic to version2 target group "app-version2-tg" using ALB rules
 
-EC2 console >> Load Balancers >> Click on app-alb
+**EC2 console >> Load Balancers >> Click on app-alb**
 
-Under Listener tab >> Choose HTTPS:443 listener >> Actions >> Manage rules
+Under **Listener tab >> Choose HTTPS:443 listener >> Actions >> Manage rules**
+
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/13b36808-01e6-4cc1-be7e-77afc584c5b0)
 
-Click on edit (pencil icon) option  >> Edit the rule number 1 where IF = Host is shopping.chandika.tech
+
+Click on **edit (pencil icon)** option  >> Edit the rule number 1 where IF = Host is shopping.chandika.tech
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/e06a7810-a238-4da9-9305-78afdee3f510)
 
-Click on Edit of Forward to  where IF = Host is shopping.chandika.tech
+
+Click on **Edit of Forward to**  where IF = Host is shopping.chandika.tech
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/eac41343-1faa-4c75-b7d1-2dbeb99a77f0)
 
-Select a second target group from the dropdown >> Choose app-version2-tg 
+
+Select a second target group from the dropdown >> Choose **app-version2-tg**
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/e50c48ba-83b6-401f-a723-1dbae5e5ac2f)
 
-Enter the weightage in the small box next to target group box 
+
+Enter the **weightage** in the small box next to target group box 
 app-version1-tg : 9 (90%)
 app-version2-tg : 1 (10%)
 
 This allows the ALB to forward 90% of the traffic to app-version1-tg target group and 10% of the traffic to  app-version2-tg target group.
 
-Click the tick to save the rule
+Click the **tick** to save the rule
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/2d80b732-1fd9-4799-a8c3-3118f0488b39)
 
@@ -711,32 +709,36 @@ All other requests having host header other than shopping.chandika.tech are serv
 
 # Step 13 : Enabling group level stickiness
 
-Some applications use session cookies in order to remember a specific user's session info. In such cases, the server which served the first request would need to serve the subsequent request for better user experience. We can leverage the use of group level stickiness to serve the same user(session) by the same target group for a fixed period of time which we mention in the group level stickiness.
+Some applications use **session cookies** in order to remember a specific user's session info. In such cases, the server which served the first request would need to serve the subsequent request for better user experience. We can leverage the use of group level stickiness to serve the same user(session) by the same target group for a fixed period of time which we mention in the group level stickiness.
 
-EC2 console >> Load Balancers >> Click on app-alb
+**EC2 console >> Load Balancers >> Click on app-alb**
 
-Under Listener tab >> Choose HTTPS:443 listener >> Actions >> Manage rules
+Under **Listener tab >> Choose HTTPS:443 listener >> Actions >> Manage rules**
 
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/325c3f35-4543-4c12-9a51-a6cdbd2f2fda)
 
 
-Click on edit (pencil icon) option under THEN >> Forward to where IF = Host is shopping.chandika.tech
+Click on **edit (pencil icon)** option under THEN >> Forward to where IF = Host is shopping.chandika.tech
 
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/5d3d303a-3c50-4e89-9279-3368396eaab4)
 
-Click on Group-level stickiness
+Click on **Group-level stickiness**
 
-Enable up to 1 hours or any value as per your requirement. 
-This will enable the target group to remember the user's session data for an hour.
+**Enable up to 1 hours** or any value as per your requirement. 
+
+This will enable the target group to keep the user's session data for an hour.
 
 Click on the tick to save >> Update
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/c6a39af0-3727-410c-80fd-552a3ef0c9df)
 ![image](https://github.com/chandika-git/test1/assets/97661137/83d24d3a-3d3f-494b-9fbd-a478c91742b8)
 
+
 After monitoring the new version's performance, you can slowly increase the weightage to 50:50 for target group 1 (version1 application) and target group 2 (version2 application). Then, increase the weightage to 90:10 so 90% of the traffic would be forwarded to version 2 instances and 10% traffic would be forwarded to version 1 instances. If application is flawless, bug free, performance of the application is satisfied and peak traffic to the version 2 application is handled properly by the target group, we can change the weightage 100% for target group 2 completely. So that all the users will make use of the new version release. 
+
+For a cost effective solution, reduce the auto scaling group version1's (app-version1-asg) capacity to 0. When there is a revert needed to version 1, we can increase the capacity to the need so the auto scaling group 1(app-version1-asg) will launch new instances from the launch configuration 1(app-version1-lc).
 
 In this blog, we learned about how to deploy application's new versions without downtime, without affecting the performance ensuring user satisfaction. 
 
