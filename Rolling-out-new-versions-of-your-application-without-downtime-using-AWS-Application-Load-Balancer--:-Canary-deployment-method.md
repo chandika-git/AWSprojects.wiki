@@ -736,9 +736,9 @@ Click on the tick to save >> Update
 ![image](https://github.com/chandika-git/test1/assets/97661137/83d24d3a-3d3f-494b-9fbd-a478c91742b8)
 
 
-After monitoring the new version's performance, you can slowly increase the weightage to 50:50 for target group 1 (version1 application) and target group 2 (version2 application). Then, increase the weightage to 90:10 so 90% of the traffic would be forwarded to version 2 instances and 10% traffic would be forwarded to version 1 instances. If application is flawless, bug free, performance of the application is satisfied and peak traffic to the version 2 application is handled properly by the target group, we can change the weightage 100% for target group 2 completely. So that all the users will make use of the new version release. 
+After monitoring the new version's performance, you can slowly increase the weightage to **50:50** for target group 1 (version1 application) and target group 2 (version2 application). Then, increase the weightage to **90:10 so 90% of the traffic would be forwarded to version 2 instances and 10% traffic would be forwarded to version 1 instances**. If application is flawless, bug free, performance of the application is satisfied and peak traffic to the version 2 application is handled properly by the target group, we can change the weightage 100% for target group 2 completely. So that all the users will make use of the new version release. 
 
-For a cost effective solution, reduce the auto scaling group version1's (app-version1-asg) capacity to 0. When there is a revert needed to version 1, we can increase the capacity to the need so the auto scaling group 1(app-version1-asg) will launch new instances from the launch configuration 1(app-version1-lc).
+For a **cost effective solution**, reduce the auto scaling group version1's (app-version1-asg) capacity to 0. When there is a revert needed to version 1, we can increase the capacity to the need so the auto scaling group 1(app-version1-asg) will launch new instances from the launch configuration 1(app-version1-lc).
 
 In this blog, we learned about how to deploy application's new versions without downtime, without affecting the performance ensuring user satisfaction. 
 
