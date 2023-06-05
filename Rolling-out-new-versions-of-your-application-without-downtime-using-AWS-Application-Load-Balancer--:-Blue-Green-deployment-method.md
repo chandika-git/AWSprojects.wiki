@@ -701,6 +701,8 @@ All other requests having host header other than shopping.chandika.tech are serv
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/733ef6cb-9f09-475e-8f60-f363cfad3382)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b2558a0a-d8a2-49d4-b1e8-de7423df84a2)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cd6b4185-f182-4bef-b056-535aac35f625)
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f193167f-666b-4226-9811-fec7964a482e)
 
 For a **cost effective solution**, reduce the auto scaling group version1's (app-version1-asg) capacity to 0. When there is a revert needed to version 1, we can increase the capacity to the need so the auto scaling group 1(app-version1-asg) will launch new instances from the launch configuration 1(app-version1-lc).
