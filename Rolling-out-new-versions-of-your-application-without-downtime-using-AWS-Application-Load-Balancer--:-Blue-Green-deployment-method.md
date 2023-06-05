@@ -682,6 +682,7 @@ Click the **tick** to save the rule
 
 The website/application shopping.chandika.tech is served fully by app-version2-tg target group and not by app-version1-tg target group as in the screenshot
 
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cd6b4185-f182-4bef-b056-535aac35f625)
 
 All other requests having host header other than shopping.chandika.tech are served with "Site Not Found" fixed response.
 
@@ -689,11 +690,12 @@ All other requests having host header other than shopping.chandika.tech are serv
 ![image](https://github.com/chandika-git/test1/assets/97661137/153478eb-37c5-4555-833e-9e97eee662d6)
 
 
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cd6b4185-f182-4bef-b056-535aac35f625)
-
 
 
 For a **cost effective solution**, reduce the auto scaling group version1's (app-version1-asg) capacity to 0. When there is a revert needed to version 1, we can increase the capacity to the need so the auto scaling group 1(app-version1-asg) will launch new instances from the launch configuration 1(app-version1-lc).
+
+### Disadvantages of using Blue/Green Deployment method :
+
 
 In this blog, we learned about how to deploy application's new versions without downtime, without affecting the performance ensuring user satisfaction. 
 
