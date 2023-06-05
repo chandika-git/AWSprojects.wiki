@@ -34,18 +34,19 @@ Lets see how this can be done.
 * Create Launch configuration (app-version1-lc)
 * Create Auto Scaling Group (app-version1-asg)
 * Create Target group (app-version1-tg)
-* Attach Auto Scaling Group to Target Group
+* Attach Auto Scaling Group (app-version1-asg) to Target Group (app-version1-tg)
 * Create Application Load balancer (app-alb)
-* Forwarding traffic to target group using ALB rules
+* Forwarding traffic to target group (app-version1-tg) using ALB rules
 
 `Deploying App Version 2`
 
-* Rolling out App's New version. Application with new features has to be deployed in another target groups
+Rolling out App's New version. Application with new features has to be deployed in another target groups
+
 * Create Launch configuration (app-version2-lc)
 * Create Auto Scaling Group (app-version2-asg)
 * Create Target group (app-version2-tg)
-* Attach Auto Scaling Group to Target Group
-* Forwarding % of traffic to new target group using ALB rules
+* Attach Auto Scaling Group (app-version2-asg) to Target Group (app-version2-tg)
+* Forwarding % of traffic to new target group (app-version2-tg) using ALB rules
 
 `Enabling group level stickiness`
 
@@ -55,7 +56,7 @@ _Application Load balancer_ is used to route the requests to a specific target g
 
 _Target group_ is a group of servers/instances which process and serves the request back to Application Load balancer
 
-_Auto scaling group_ is used to automatically provision new instances so as to handle the peak requests. To what limit Auto scaling group could create new instances is defined in min, max and desired capacity. By using scaling policies of Auto scaling group, we can set to provision new instances based on resource utilization metrics (dynamic scaling policies). It is attached to target group so that the new instances created by Auto scaling group would be attached to the corresponding target group. And so, application load balancer would start to send requests to the new instance which is recently attached to the target group by the Auto scaling group
+_Auto scaling group_ is used to automatically provision new instances so as to handle the peak requests. To what limit Auto scaling group could create new instances is defined in min, max and desired capacity. By using scaling policies of Auto scaling group, we can set to provision new instances based on resource utilization metrics (dynamic scaling policies).ASG is attached to target group so that the new instances created by Auto scaling group would be attached to the corresponding target group. And so, application load balancer would start to send requests to the new instance which is recently attached to the target group by the Auto scaling group
 
 _Launch configuration_ is a template contains the configuration and specification of an instance which Auto scaling group use to provision new instances
 
@@ -64,7 +65,7 @@ Let's first look at the deployment of version1 of the App under an Application L
 
 # Step 1 : Create Launch configuration (app-version1-lc)
 
-EC2 >> Auto Scaling groups >> Create Auto Scaling group >> switch to launch configuration >> Create a new launch configuration
+**EC2 >> Auto Scaling groups >> Create Auto Scaling group >> switch to launch configuration >> Create a new launch configuration**
 
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/20b23d02-ebdb-48de-a187-514164c7bd2f)
@@ -72,11 +73,11 @@ EC2 >> Auto Scaling groups >> Create Auto Scaling group >> switch to launch conf
 ![image](https://github.com/chandika-git/test1/assets/97661137/12605aa6-0540-41f9-918b-123a97aed23c)
 
 
-Launch configuration Name : app-version1-lc
+**Launch configuration Name** : app-version1-lc
 
-AMI : ami-0xxxxxxx (You can get Amazon Linux ID from EC2 Instance Launch Panel)
+**AMI** : ami-0xxxxxxx (You can get Amazon Linux ID from EC2 Instance Launch Panel)
 
-Instance type : t2.micro
+**Instance type** : t2.micro
 
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/93039d27-47dc-40ef-9d96-b8ffd0812130)
@@ -84,7 +85,7 @@ Instance type : t2.micro
 ![image](https://github.com/chandika-git/test1/assets/97661137/809c7dc7-ae2b-48e1-97ff-063368c3237b)
 
 
-Advanced configuration >> Advanced details >> Userdata : Enter the set of commands that has to be executed automatically after the instance is provisioned
+Advanced configuration >> Advanced details >> **Userdata** : Enter the set of commands that has to be executed automatically after the instance is provisioned
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/43b8cbfb-9fc2-4c9b-8d61-7744404486d0)
 
@@ -93,23 +94,23 @@ Advanced configuration >> Advanced details >> Userdata : Enter the set of comman
 ![image](https://github.com/chandika-git/test1/assets/97661137/2d240959-f732-43dd-94e0-7c39bc860b7a)
 
 
-Storage(volumes) : By default, 8GB Root volume is attached for t2.micro class
+**Storage(volumes)** : By default, 8GB Root volume is attached for t2.micro class
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/772a251e-5ba5-44af-8186-0975744cb6aa)
 
-Security groups : Select from existing security groups. If you don't have any existing security groups, you can create a new one using "create a new security group"
+**Security groups** : Select from existing security groups. If you don't have any existing security groups, you can create a new one using "create a new security group"
 
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/25aef24e-388b-4bb2-858b-465682703db8)
 
 
-Key pair options >> choose an existing key pair
+**Key pair** >> choose an existing key pair
 
 Existing key pair >> Select the keypair which you have already created and having the private key of the same in your local
 
 Enable "I acknowledge that I have access to the selected private key file (devops.pem), and that without this file, I won't be able to log into my instance."
 
-Click on Create launch configuration
+Click on **Create launch configuration**
 
 ![image](https://github.com/chandika-git/test1/assets/97661137/9ec5f247-06db-4d2a-840c-a9bb618ebcbd)
 
