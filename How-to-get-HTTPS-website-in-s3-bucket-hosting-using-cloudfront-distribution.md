@@ -170,39 +170,108 @@ To make the website work with https, we will need to import SSL certificate onto
 
 Navigate to us-east-1 region in the AWS management console by clicking on the region name at the top right corner of the console.
 
+Note : Requesting the certificate from any other region won't make the certificate available for importing in the cloudfront distribution.
+
 Navigate to AWS Certificate Manager in the AWS management console.
 
 Click on Request to request for a SSL certificate
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a9205bd5-b5d7-4cb7-be76-c151f73c8b88)
+
+
+Certificate type : Request a public certificate >> Next
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a7cdc9c0-3860-4876-bd50-777a04bf88dc)
+
+
+Fully qualified domain name : demo.chandika.tech
+Validation method : DNS validation
+Click Request
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/65b675d1-d121-47d0-ba98-c0c8535f7033)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/2c802348-266d-494e-ab9a-824629448896)
+
+A certificate request is created with pending status - Click on View certificate
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/fc81f65a-c3e5-47aa-b3a6-d2f64c7d02e7)
+
+
+You could see the status as Pending validation. The certificate would be provided only after the DNS validation succeeded
+
+Click on create records in Route 53
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/767c552f-30f9-4cd2-baa9-b79c40e3e547)
+
+Select the record demo.chandika.tech >> Click on Create records
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7e781d6e-4cb4-4c98-9674-d4df07250e15)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/146edae0-e409-4eae-8666-f9b1ecbec757)
+
+Refresh the certificate page to see the status of the certificate as **Issued**. The certificate is now ready to use.
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/fcee3a89-67f5-432a-bedc-ad7fca2d89cb)
 
 
-# Step 5 : Load the SSL certificate on to the website using cloudfront distribution
+# Step 6 : Load the SSL certificate on to the website using cloudfront distribution
+
+Navigate to cloudfront in the AWS management console
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ef692d1e-8bea-4d6c-b73b-f9046994f854)
+
+Origin domain : Place the cursor on the box **Choose origin domain** >> You will get the list of S3 buckets >> Choose demo.chandika.tech bucket
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/431bddbe-ac23-4b87-9114-3147fe0dc5e7)
+
+Click on **Use website endpoint**
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/6375004d-b0d1-41f8-9172-6c6c8e8976f2)
+
+Name : This would be auto filled
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ba85977e-bfe4-4bc0-8939-cd85d447f7a5)
+
+Protocol : HTTP only, Port : 80
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b6210534-cdf4-417f-9a02-7ed5c39cc094)
+
+
+Default cache behavior
+
+Select the **View protocol policy** as **Redirect HTTP to HTTPS**.
+
+Leave the rest default
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/731c9b9f-f336-47d1-a5e7-36d0cd61393e)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7e1a6965-d5e3-4cdf-aa2e-355449d8fb4c)
+
+Alternate domain name : demo.chandika.tech
+Custom SSL certificate : Import the certificate that we issued using AWS ACM
+
+Choose ACM certificates >> demo.chandika.tech
+Click on Create distribution
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/6ac3cf65-7f7b-470c-842f-1e35ffc2846e)
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/55a41632-9689-4b5a-a6af-b2f466831ee8)
+
+The deployment of the cloudfront distribution would take few minutes of time.
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/96c17ffb-28fb-4130-b53a-894293ef208c)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/eb7fed45-fd41-4886-b2ba-14fcdbd424a6)
+
+cloudfront distribution is deployed successfully.
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/24c81adb-c304-4e8a-804d-b697b351dab6)
 
+While the cloudfront distribution, you might add A record of the domain demo.chandika.tech to cloudfront distribution's DNS. 
 
-# Step 6 : Route53 pointing to cloudfront distribution
+
+# Step 7 : Route53 pointing to cloudfront distribution
+
+
+We already created a alias setup to point to the S3 bucket website endpoint. We will remove that record to point everything to cloudfront distribution.
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/907fc462-32cc-4187-80b3-b2d7251b9fca)
 
