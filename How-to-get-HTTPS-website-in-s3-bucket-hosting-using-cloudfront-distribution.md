@@ -69,15 +69,21 @@ Expand **Properties** >> You may choose the **storage class** under which the bu
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/2bdebdb2-ca6d-47de-89d3-c4549900db42)
 
-Click **upload **
+
+Click **upload**
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e56ffdef-cc3f-4e73-a553-2c55f09ea1e2)
 
+
 Uploading in progress
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f8e53285-c5bc-44fb-a253-5faf0e391380)
 
+
 Upload completed
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c58e00dc-76c1-4ea8-a771-ef84233bd176)
 
@@ -86,13 +92,18 @@ Upload completed
 
 Already while creating the bucket, we have disabled "Block all public access". So that the bucket and its objects can be made public. Now, we need to give all the public users privilege to access the files. This privilege will be given via a bucket policy.
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e8931f1b-08b6-45a3-9837-7542dddc59ed)
+
 
 **Amazon S3 >> Buckets >> demo.chandika.tech >> Edit bucket policy**
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/55b3b9ea-d5a6-4d43-9705-45a65b6d2fa6)
 
+
 Click **Save changes** to save the bucket policy
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/402ada79-3e27-42dc-96af-3fbb346eb0e8)
 
@@ -106,8 +117,11 @@ Go inside the **bucket page >> Properties Tab >> Static website hosting (Edit)**
 
 
 **Static website hosting** >> Enable 
+
 **Hosting type** : Host a static website
+
 **Index document** : index.html
+
 Click on **Save changes**
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5ddf29ea-6dc9-4170-92f7-5ba35dfa5092)
@@ -145,9 +159,13 @@ Click on the domain name "chandika.tech"
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/82952790-410d-473d-835a-381c52a99a46)
 
 **Record name** : demo
+
 Enable **Alias**
+
 **Route traffic to** : Alias to S3 website endpoint
+
 **Choose Region** : ap-south-1 (Region of the S3 bucket)
+
 **S3 endpoint** : Click on S3 bucket website endpoint (s3-website.ap-south-1.amazonaws.com(demo.chandika.tech))
 
 
@@ -158,6 +176,7 @@ Enable **Alias**
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/882588cb-ca74-42d3-a2c7-c0d8bd644788)
 
 Click on **Create records**
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/98f4a98f-5b6a-4cc9-88ee-913dab3405a4)
 
@@ -180,6 +199,7 @@ Navigate to AWS Certificate Manager in the AWS management console.
 
 Click on **Request** to request for a SSL certificate
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a9205bd5-b5d7-4cb7-be76-c151f73c8b88)
 
 
@@ -189,11 +209,14 @@ Click on **Request** to request for a SSL certificate
 
 
 **Fully qualified domain name** : demo.chandika.tech
+
 **Validation method** : DNS validation
+
 Click **Request**
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/65b675d1-d121-47d0-ba98-c0c8535f7033)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/2c802348-266d-494e-ab9a-824629448896)
+
 
 A certificate request is created with **pending status** - Click on **View certificate**
 
@@ -205,9 +228,12 @@ You could see the status as **Pending validation**. The certificate would be pro
 
 Click on **create records** in Route 53
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/767c552f-30f9-4cd2-baa9-b79c40e3e547)
 
+
 Select the record **demo.chandika.tech** >> Click on **Create records**
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7e781d6e-4cb4-4c98-9674-d4df07250e15)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/146edae0-e409-4eae-8666-f9b1ecbec757)
@@ -255,9 +281,11 @@ Leave the rest default
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7e1a6965-d5e3-4cdf-aa2e-355449d8fb4c)
 
 **Alternate domain name** : demo.chandika.tech
+
 **Custom SSL certificate** : Import the certificate that we issued using AWS ACM
 
 Choose **ACM certificates** >> demo.chandika.tech
+
 Click on **Create distribution**
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/6ac3cf65-7f7b-470c-842f-1e35ffc2846e)
@@ -304,9 +332,13 @@ Click on **Create record**
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e1efe1d1-1322-4729-bebe-a3d8dd61d1f9)
 
 **Record name** : demo
+
 Enable **Alias**
+
 **Route traffic to** : Alias to CloudFront distribution
+
 **Choose distribution** : demo.chandika.tech
+
 Click **create records**
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/78e01643-9d63-4957-a9cd-38db25d813a6)
