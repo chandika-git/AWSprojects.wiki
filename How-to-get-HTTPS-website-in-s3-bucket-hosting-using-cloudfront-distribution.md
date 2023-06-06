@@ -6,53 +6,125 @@ In order to make the S3 bucket website secure with HTTPS, we will make use of an
 
 **CloudFront** is a Content Delivery Network service of AWS.  It retrieves data from Amazon S3 bucket and distributes it to multiple datacenter locations. It delivers the data through a network of data centers called edge locations. The nearest edge location is routed when the user requests for data, resulting in lowest latency, low network traffic, fast access to data, etc
 
-Lets go through how to achieve this.
+Let's go through how to achieve this.
 
 * Create a S3 bucket website hosting
 * Making the website public
+* Enabling website hosting on the bucket
 * Route53 pointing to S3
 * Requesting certificate via ACM
 * Load the SSL certificate on to the website using cloudfront distribution
 
+I am taking the domain name "demo.chandika.tech" (Actually a subdomain) for demonstrating this blog.
+
 
 # Step 1 : Create a S3 bucket website hosting
 
+Creating a bucket through S3 console >> Create bucket
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f42dcad1-e871-48f5-8d32-d40da38d5f44)
 
+Bucket name : demo.chandika.tech 
+
+Note : Bucket name should be the website name which you want to work in the internet. 
+
+AWS Region : ap-south-1
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d62eb30c-0747-4e5b-9a75-f02882606c2a)
+
+Keep ACL disabled
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4e90968d-11f2-4978-9340-2af97db5f156)
+
+Untick/Disable Block all public access
+
+Enable I acknowledge that the current settings might result in this bucket and the objects within becoming public
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/26a3aa2a-6895-4053-b75b-7dbaf230fb33)
 
+Bucket version - Disable
+
+Tags - Key : Name, Value : demo.chandika.tech
+
+Encryption key type - default (Amazon S3 managed keys)
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/05ce5859-7d82-485b-9b25-1d9b0efc6c9e)
+
+Click on Create bucket
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/36a907b9-b85d-4750-b959-e4f9503f53c1)
+
+List of S3 buckets shown
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/9a24d21d-ba39-4f58-a78c-58bf596c2d90)
+
+Click on the bucket demo.chandika.tech to upload files using Upload option
+
+You may also drag and drop the files from your local machine to the S3 console
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/713cbf0f-9314-472a-ad5a-7a4dee6b596b)
+
+Expand Properties >> You may choose the storage class under which the bucket and its objects to be stored and you will be billed depending on the storage class
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/2bdebdb2-ca6d-47de-89d3-c4549900db42)
+
+Click upload 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e56ffdef-cc3f-4e73-a553-2c55f09ea1e2)
+
+Uploading in progress
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f8e53285-c5bc-44fb-a253-5faf0e391380)
+
+Upload completed
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c58e00dc-76c1-4ea8-a771-ef84233bd176)
-
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/6ecbdebb-69a7-41bc-b3de-97d9058b058a)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e9b215f4-e6b3-468e-bb25-b222ca59c7c0)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5ddf29ea-6dc9-4170-92f7-5ba35dfa5092)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/39402c61-e7a1-435b-95e6-2862e8636cf6)
-
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/671c8723-b655-4558-b817-22972fda197a)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/74c984d7-35f1-443a-a016-73f97c6fe520)
-
 
 
 # Step 2 : Making the website public
 
+Already while creating the bucket, we have disabled "Block all public access". So that the bucket and its objects can be made public. Now, we need to give all the public users privilege to access the files. This privilege will be given via a bucket policy.
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e8931f1b-08b6-45a3-9837-7542dddc59ed)
+
+Amazon S3 >> Buckets >> demo.chandika.tech >> Edit bucket policy
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/55b3b9ea-d5a6-4d43-9705-45a65b6d2fa6)
+
+Click Save changes to save the bucket policy
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/402ada79-3e27-42dc-96af-3fbb346eb0e8)
 
 
+# Step 3 : Enabling website hosting on the bucket
+
+Go inside the bucket page >> Properties Tab >> Static website hosting (Edit)
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/6ecbdebb-69a7-41bc-b3de-97d9058b058a)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e9b215f4-e6b3-468e-bb25-b222ca59c7c0)
 
 
-# Step 3 : Route53 pointing to S3
+Static website hosting >> Enable 
+Hosting type : Host a static website
+Index document : index.html
+Click on Save changes
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5ddf29ea-6dc9-4170-92f7-5ba35dfa5092)
+
+
+Once hosting is enabled, you could see the bucket website endpoint.
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/671c8723-b655-4558-b817-22972fda197a)
+
+And the S3 bucket website endpoint works fine in my browser
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/74c984d7-35f1-443a-a016-73f97c6fe520)
+
+
+
+
+
+# Step 4 : Route53 pointing of demo.chandika.tech to S3 website hosting endpoint
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5ed614e2-3a96-4f3e-820f-f9a5eeb199e1)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4f37f563-52bf-4234-ae37-2c6835aa0e6f)
