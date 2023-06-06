@@ -126,19 +126,55 @@ And the S3 bucket website endpoint works fine in my browser
 
 # Step 4 : Route53 pointing of demo.chandika.tech to S3 website hosting endpoint
 
+Navigate to the Route 53 console in AWS
+
+Click on Hosted zone.
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5ed614e2-3a96-4f3e-820f-f9a5eeb199e1)
+
+Click on the domain name "chandika.tech"
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4f37f563-52bf-4234-ae37-2c6835aa0e6f)
+
+Create Record 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/82952790-410d-473d-835a-381c52a99a46)
+
+Record name : demo
+Enable Alias
+Route traffic to : Alias to S3 website endpoint
+Choose Region : ap-south-1 (Region of the S3 bucket)
+S3 endpoint : Click on S3 bucket website endpoint (s3-website.ap-south-1.amazonaws.com(demo.chandika.tech))
+
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/698c8cf0-325f-46e1-b8c2-c20870b32a81)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ed654267-51e0-4e0e-8c99-7ff5c24eddc6)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/882588cb-ca74-42d3-a2c7-c0d8bd644788)
+
+Click on Create records
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/98f4a98f-5b6a-4cc9-88ee-913dab3405a4)
+
+
+So, the website http://demo.chandika.tech works well in the browser. 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1d96c16b-27ea-47dd-a543-601fafaffc5c)
 
 
-# Step 4 : Requesting certificate via ACM
+To make the website work with https, we will need to import SSL certificate onto the bucket which is not possible in Amazon S3 bucket website hosting. Hence, we will see an indirect way to make the website work with HTTPS.
 
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/dc3b789a-7729-44eb-a0ff-9825cdd70ddb)
+
+# Step 5 : Requesting certificate via ACM
+
+Navigate to us-east-1 region in the AWS management console by clicking on the region name at the top right corner of the console.
+
+Navigate to AWS Certificate Manager in the AWS management console.
+
+Click on Request to request for a SSL certificate
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a9205bd5-b5d7-4cb7-be76-c151f73c8b88)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a7cdc9c0-3860-4876-bd50-777a04bf88dc)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/65b675d1-d121-47d0-ba98-c0c8535f7033)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/2c802348-266d-494e-ab9a-824629448896)
