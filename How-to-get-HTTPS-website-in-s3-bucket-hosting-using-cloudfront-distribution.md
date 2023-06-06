@@ -271,14 +271,40 @@ While the cloudfront distribution, you might add A record of the domain demo.cha
 # Step 7 : Route53 pointing to cloudfront distribution
 
 
-We already created a alias setup to point to the S3 bucket website endpoint. We will remove that record to point everything to cloudfront distribution.
+We already created an alias setup to point to the S3 bucket website endpoint. We will remove that record and point the domain to cloudfront distribution.
+
+Navigate to the Route 53 console in AWS
+
+Click on **Hosted zone**.
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4d925d25-65b4-424c-8574-b59fd0abcbf9)
+
+Click on the domain name **chandika.tech**
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/019bd451-dea8-43f3-950c-94fc0759ea2b)
+
+
+Delete the existing A record which pointed to S3 bucket endpoint
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/907fc462-32cc-4187-80b3-b2d7251b9fca)
 
+Click on **Create record**
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e1efe1d1-1322-4729-bebe-a3d8dd61d1f9)
+
+**Record name** : demo
+Enable **Alias**
+**Route traffic to** : Alias to CloudFront distribution
+**Choose distribution** : demo.chandika.tech
+Click **create records**
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/78e01643-9d63-4957-a9cd-38db25d813a6)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a4133480-7d24-4b0c-b74a-ec58277d9bed)
+
+
+Now, the website with https://demo.chandika.tech works fine. 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1d8cf4be-5ca1-4d95-9f6c-99e5f5d50eac)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/899b14b5-ba4b-450c-8e6b-f280a3b3730f)
 
