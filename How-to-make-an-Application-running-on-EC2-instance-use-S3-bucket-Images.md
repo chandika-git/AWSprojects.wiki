@@ -73,8 +73,20 @@ sync vs cp command of AWS S3
 
 # Step 6 : Adding apache redirection of image request to S3
 
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/6494dbec-17d9-4072-bfe2-79e639c44455)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/45cea8eb-24d0-40ce-b84e-bbae674cb954)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cd0e5a2c-8cd0-4813-8eb4-fbdf82e76945)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c0dad430-7646-4904-89a5-4a7cf86b8a0e)
 
 
 # Step 7 : Making S3 bucket public via S3 bucket policy
 
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/448d50e3-8cfa-4cdb-8b7f-518130bd503c)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/9523d415-182d-4044-9392-9f0ecd34442a)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/2457b8de-4d8b-4d1b-9756-d5b9b94f94b3)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/8b3a2cb7-a326-4fd0-afb7-eda6b24b6bf1)
+
+
 # Step 8 : Understanding images are served by S3
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/3e9c2ad2-1e43-43f0-9a0e-923ec0cf067b)
