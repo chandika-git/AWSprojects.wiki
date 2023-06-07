@@ -90,3 +90,5 @@ sync vs cp command of AWS S3
 # Step 8 : Understanding images are served by S3
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/3e9c2ad2-1e43-43f0-9a0e-923ec0cf067b)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/8065aef6-f9f6-45f2-8b66-496941920a42)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/bb8fded1-5ca1-45f8-bd35-ffca8313f7ba)
