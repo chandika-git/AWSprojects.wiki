@@ -5,8 +5,7 @@ In order to improve the speed and performance, at the same time keeping the cost
 By doing this way, image requests are handled by S3 and only the application is served by EC2 instance. This would accommodate some more users on the website by the EC2 instance and improve the business performance.
 
 
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5d6ca8d2-752e-447a-a99d-e6ef13705fb2)
-
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a88590ad-b8ed-4c55-a4c7-c8b132f0a8c3)
 
 Lets see how to make this work. 
 
@@ -224,3 +223,7 @@ I have confirmed that the images are served by S3 by right clicking the image >>
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/8065aef6-f9f6-45f2-8b66-496941920a42)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/bb8fded1-5ca1-45f8-bd35-ffca8313f7ba)
+
+With this setup, web application requests are handled by the EC2 instances and image requests are handled by S3 buckets which reduces significant load on the server and improves application speed.
+
+Hope the blog is useful ! See you soon !!
