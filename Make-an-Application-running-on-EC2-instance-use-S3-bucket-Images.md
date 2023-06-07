@@ -60,21 +60,46 @@ Disable **Provide user access to the AWS Management Console**
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a0117680-cb44-45db-9a06-67a90f857908)
 
+
+To provide the user S3FullAccess permission, click on **Attach policies directly** so that the IAM user could list objects, get objects etc.
+
+Under **Permission policies**, Search for S3 >> Select **AmazonS3FullAccess** >> Next
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cb08df23-e6ca-43a8-97ec-aabecf061e57)
 
 
+Click on **Create user**
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/da453e8e-2186-4814-8d02-315decf62408)
+
+
+In the IAM users page, you can see the list of IAM users that you have created.
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d440c5ce-a161-4175-85b1-a01db5018572)
+
+
+Click on the user **s3user** >> **Security credentials** tab >> Under Access keys, Click on **Create access key**
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a40deaa8-a253-4439-8703-6d8f11b69822)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a98fde4c-03a3-4b53-a1e7-7147632a06c4)
+
+Select **other** in **Access key best practices & alternatives**
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/53815cc0-da20-4a6d-b10e-20bb87bbc403)
+
+Retrieve access keys : Copy the **access key and secret access key** in a safe location
+
+Note : secret access key cannot be retrieved once a user is created. Hence, it is important to copy and save the access key and secret access key.
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ba74f7fe-0949-462b-8764-528c9e0d91d8)
 
 
-# Step 3 : Configuring the IAM user in EC2 AWS CLI
+# Step 3 : Configuring the IAM user in EC2 AWS CLI 
 
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ed47fcaa-61da-43dc-8ab3-0468375d0e30)
+SSH into the EC2 instance where you have deployed the application.
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/dda1af86-0f4a-4861-a1a6-4a62337dc33b)
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f04cecf2-0a8a-4bbf-bf32-2d4cf9263898)
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/9990489a-0f58-49fe-92f0-7a558f0ae781)
