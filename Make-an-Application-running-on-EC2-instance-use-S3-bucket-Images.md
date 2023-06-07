@@ -27,16 +27,43 @@ _sudo systemctl enable httpd.service_
 
 # Step 1 : Deploying the application in EC2 instance
 
+We are going to deploy a website template with images on the EC2 instance. 
+
+Download the zip file of the template using **wget** command
+
+**Unzip** the zipped file
+
+Copy the unzipped directory to /var/www/html/ directory which apache's default document root
+
+Change the permission of all the files and sub-directories to **apache:apache**
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/02a51b43-a978-4a59-bc1a-d292a68787d0)
+
+
+Public DNS of the instance works fine with **images in the same instance**
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/8e16d8f9-17fe-4601-a0bf-22a224694a32)
 
 
 # Step 2 : Creating an AWS IAM user with S3FullAccess policy
 
+Navigate to the IAM console >> click on Users at the left side menu >> Add users
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/deeb3eb1-8df8-4f64-8c8b-b6f58d7092f5)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/99d2f080-ed3d-4cdf-82bf-8fc557d14555)
+
+**Username** : s3user
+
+Disable **Provide user access to the AWS Management Console**
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a0117680-cb44-45db-9a06-67a90f857908)
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cb08df23-e6ca-43a8-97ec-aabecf061e57)
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/da453e8e-2186-4814-8d02-315decf62408)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d440c5ce-a161-4175-85b1-a01db5018572)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a40deaa8-a253-4439-8703-6d8f11b69822)
@@ -69,6 +96,7 @@ sync vs cp command of AWS S3
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/59498766-75a5-4398-b766-39403a68fbfa)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7ed43023-af6f-4c9c-a6b9-1ed9ffb55a10)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b2d0182d-9aed-48ce-8075-0562cc93743a)
 
 
 # Step 6 : Adding apache redirection of image request to S3
