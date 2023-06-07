@@ -6,7 +6,7 @@ By doing this way, image requests are handled by S3 and only the application is 
 
 Lets see how to make this work. 
 
-* Hosting the application in EC2 instance
+* Deploying the application in EC2 instance
 * Create an AWS S3 bucket
 * Creating an AWS IAM user with S3FullAccess policy
 * Configuring the IAM user in EC2 AWS CLI
@@ -25,8 +25,10 @@ _sudo systemctl restart httpd.service_
 
 _sudo systemctl enable httpd.service_
 
-# Step 1 : Hosting the application in EC2 instance
+# Step 1 : Deploying the application in EC2 instance
 
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/02a51b43-a978-4a59-bc1a-d292a68787d0)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/8e16d8f9-17fe-4601-a0bf-22a224694a32)
 
 
 # Step 2 : Creating an AWS IAM user with S3FullAccess policy
@@ -36,9 +38,19 @@ _sudo systemctl enable httpd.service_
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a0117680-cb44-45db-9a06-67a90f857908)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cb08df23-e6ca-43a8-97ec-aabecf061e57)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/da453e8e-2186-4814-8d02-315decf62408)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d440c5ce-a161-4175-85b1-a01db5018572)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a40deaa8-a253-4439-8703-6d8f11b69822)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a98fde4c-03a3-4b53-a1e7-7147632a06c4)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/53815cc0-da20-4a6d-b10e-20bb87bbc403)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ba74f7fe-0949-462b-8764-528c9e0d91d8)
 
 
 # Step 3 : Configuring the IAM user in EC2 AWS CLI
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ed47fcaa-61da-43dc-8ab3-0468375d0e30)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f04cecf2-0a8a-4bbf-bf32-2d4cf9263898)
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/9990489a-0f58-49fe-92f0-7a558f0ae781)
 
 
 
@@ -53,7 +65,15 @@ _sudo systemctl enable httpd.service_
 
 # Step 5 : Syncing Images from EC2 to S3 via AWS CLI
 
+sync vs cp command of AWS S3
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/59498766-75a5-4398-b766-39403a68fbfa)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7ed43023-af6f-4c9c-a6b9-1ed9ffb55a10)
+
+
 # Step 6 : Adding apache redirection of image request to S3
+
+
 
 # Step 7 : Making S3 bucket public via S3 bucket policy
 
