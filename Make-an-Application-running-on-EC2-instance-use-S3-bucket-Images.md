@@ -4,6 +4,10 @@ In order to improve the speed and performance, at the same time keeping the cost
 
 By doing this way, image requests are handled by S3 and only the application is served by EC2 instance. This would accommodate some more users on the website by the EC2 instance and improve the business performance.
 
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5d6ca8d2-752e-447a-a99d-e6ef13705fb2)
+
+
 Lets see how to make this work. 
 
 * Deploying the application in EC2 instance
