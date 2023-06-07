@@ -17,13 +17,14 @@ Lets see how to make this work.
  
 Considering that we have an **EC2 instance** running with **httpd** installed.
 
-**httpd/apache installation steps**
+## httpd/Apache installation steps
 
 _sudo yum install httpd -y_
 
 _sudo systemctl restart httpd.service_
 
 _sudo systemctl enable httpd.service_
+
 
 # Step 1 : Deploying the application in EC2 instance
 
@@ -47,7 +48,7 @@ Public DNS of the instance works fine with **images in the same instance**
 
 # Step 2 : Creating an AWS IAM user with S3FullAccess policy
 
-Navigate to the IAM console >> click on Users at the left side menu >> Add users
+Navigate to the IAM console >> click on **Users** at the left side menu >> **Add users**
 
 
 
@@ -83,13 +84,15 @@ Click on the user **s3user** >> **Security credentials** tab >> Under Access key
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a40deaa8-a253-4439-8703-6d8f11b69822)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a98fde4c-03a3-4b53-a1e7-7147632a06c4)
 
+
 Select **other** in **Access key best practices & alternatives**
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/53815cc0-da20-4a6d-b10e-20bb87bbc403)
 
+
 Retrieve access keys : Copy the **access key and secret access key** in a safe location
 
-Note : secret access key cannot be retrieved once a user is created. Hence, it is important to copy and save the access key and secret access key.
+**_Note : secret access key cannot be retrieved once a user is created. Hence, it is important to copy and save the access key and secret access key._**
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ba74f7fe-0949-462b-8764-528c9e0d91d8)
 
@@ -110,14 +113,14 @@ Navigate to the AWS S3 console >> Click on **Create bucket**
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4a191703-9687-40f1-9c58-c3dbb9576098)
 
-General configuration
+**General configuration**
 
-Bucket name : job.chandika.tech
-AWS Region : ap-south-1
+**Bucket name** : job.chandika.tech
+**AWS Region** : ap-south-1
 
-Object ownership
+**Object ownership**
 
-Ensure ACLs disabled
+Ensure **ACLs disabled**
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/15e828d6-e4ba-4e2b-afd1-7ce4e715d238)
 
@@ -126,6 +129,7 @@ Ensure ACLs disabled
 Tick on **I acknowledge that the current settings might result in this bucket and the objects within becoming public**
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ee554daf-9304-4079-b269-5df9fb80996b)
+
 
 Bucket versioning :  Disabled
 
@@ -143,7 +147,7 @@ Click on **create bucket**
 
 In this section, we are going to sync/copy the /var/www/html/images directory from the EC2 instance to the destination S3 bucket named job.chandika.tech
 
-Here, we are using sync command so that if the S3 bucket have any existing files, that wont be replaced by the sync command.
+Here, we are using sync command so that if the S3 bucket have any existing files, that wont be overwritten by the sync command.
 
 **sync vs cp command of AWS S3**
 
@@ -182,7 +186,7 @@ Restart apache `systemctl restart httpd.service`
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/45cea8eb-24d0-40ce-b84e-bbae674cb954)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cd0e5a2c-8cd0-4813-8eb4-fbdf82e76945)
 
-As soon, we redirected the requests to S3 bucket, the website does not show the images. 
+As soon, we redirected the image requests to S3 bucket, the website does not show the images. 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c0dad430-7646-4904-89a5-4a7cf86b8a0e)
 
