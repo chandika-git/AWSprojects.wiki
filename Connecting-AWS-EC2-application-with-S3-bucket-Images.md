@@ -154,8 +154,9 @@ Here, we are using sync command so that if the S3 bucket have any existing files
 
 **sync vs cp command of AWS S3**
 
-aws s3 sync command will scan the destination location and only overwrite the file from the source location if the file is newly created or updated
-aws s3 cp command will read all the files from the source location and write into the new location
+`aws s3 sync` command will scan the destination location and only overwrite the file from the source location if the file is newly created or updated
+
+`aws s3 cp` command will read all the files from the source location and write into the new location
 
 
 S3 bucket does not have any files at present.
