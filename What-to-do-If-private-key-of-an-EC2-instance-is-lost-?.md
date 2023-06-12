@@ -180,5 +180,5 @@ Old instance **webserver** is terminated successfully.
 
 By this way, we have retrieved the private key of the instance without affecting the application. 
 
-Ref URL : [here](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesConnecting.html#replacing-lost-key-pair)
+Ref URL (another way) : [here](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesConnecting.html#replacing-lost-key-pair)
 
