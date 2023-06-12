@@ -2,9 +2,9 @@ In this tutorial we will understand the importance of keeping the private key sa
 
 When an instance is created, key pairs has to be created / selected (from existing key pairs). A key pair contains a public key and private key. While a key pair is chosen for an instance, the public key of the key pair is loaded on to the EC2 instance and private key has to be loaded in to the SSH client of client machine from where the SSH access is requested.
 
-Without private key, we can never login to an EC2 instance. Hence, it is highly important to keep the private key safe. 
+Without private key, we can never login to an EC2 instance. Hence, it is highly important to keep the private key safe.  
 
-At some situations when the private key is lost and we would need to login to the SSH of the EC2 instance. This tutorial helps you to recover private key and login to the running EC2 instance.
+At some situations when the private key is lost and we would need to login to the SSH of the EC2 instance. Amazon EC2 doesn't keep a copy of your private key, there is no way to recover a private key if you lose it. However, there can still be a way to connect to instances for which you've lost the private key. This tutorial helps you to recover private key and login to the running EC2 instance.
 
 
 * Create New key pair
@@ -22,24 +22,36 @@ I have an instance running an application for which I lost the private key (myke
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/55308001-fee7-4a00-8c11-1fafdf8253f9)
 
 
+
 # Step 1 : Create a New key pair
 
 **EC2 console >> Key pairs >> Create key pair**
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/57dc8586-3b2f-4234-9277-48fc68f6993a)
 
+
 **Name**  : newkey-mumbai
+
 **Key pair type** : RSA
+
 **private key file format** : .pem format or .ppk format depending on the SSH client
+
+private key is available in 2 formats - .pem or .ppk - You might choose the one which your SSH client support.
+
 Click on **Create key pair**
 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/9bc64d7d-17a9-4d40-bad7-dc913431f3aa)
+
+
 
 The private key file _newkey-mumbai.pem_ is downloaded to my local system. Copy it to a safe location
 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7da19149-91ff-407a-b34b-bc88ff1117f4)
 
+AWS supports upto **5000 key pairs** creation in a region.
 
 
 # Step 2 : AMI creation of the Instance with new key pair
@@ -98,6 +110,9 @@ Created AMI can be seen from the EC2 console >> AMIs
 
 
 **Key Pair** : Select the new key **newkey-mumbai** from the drop-down
+
+When you load the key pair for the instance, public key is loaded into the instance for authentication at ~/.ssh/authorized_keys and the corresponding private key should be available in your local machine from where the SSH connection is made.
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a2227af4-357e-492a-a991-ccacff6ad1e7)
 
@@ -163,5 +178,7 @@ Old instance **webserver** is terminated successfully.
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/2060220e-455f-40f6-a522-9476a2e66911)
 
 
-By this way, we have retrieved the private key of the instance without affecting the application.
+By this way, we have retrieved the private key of the instance without affecting the application. 
+
+Ref URL : [here](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesConnecting.html#replacing-lost-key-pair)
 
