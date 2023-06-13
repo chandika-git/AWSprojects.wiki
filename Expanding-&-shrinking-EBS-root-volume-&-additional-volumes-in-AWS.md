@@ -60,6 +60,10 @@ We will answer the below questions one by one.
 * How to shrink the size of root instance volume ?
 
 
+For this tutorial, I am launching an EC2 instance with t2.micro instance type which comes with 8GB root volume. We are going to upload a website template to the root volume.
+
+
+
 
 # 1. How to attach an additional EBS volume to the EC2 instance ?
 
