@@ -8,15 +8,20 @@ EBS volumes are suitable for I/O intensive workloads, bigdata analytics engines,
 
 2 major categories of volume types offered that allow you to optimize storage performance and cost for a broad range of applications
 
-## `SSD-backed storage` for transactional workloads, such as databases, virtual desktops and boot volumes
+## `SSD-backed storage`
+
+Use case : Transactional workloads, such as databases, virtual desktops and boot volumes
 
 **Provisioned IOPS SSD (io1 & io2)** - suitable for most demanding transactional applications including SAP HANA, Microsoft SQL Server and IBM DB2
 
 **General purpose SSD (gp2 & gp3)** - balance price and performance for transactional applications, including virtual desktops, test and development environments, and interactive gaming applications
 
-## `HDD-backed storage` for throughput intensive workloads, such as MapReduce and log processing
+## `HDD-backed storage` 
 
-**Throughput Optimized HDD (st1)** - suitable for frequently accessed, throughput intensive workloads 
+Use case  : Throughput intensive workloads, such as MapReduce and log processing
+
+**Throughput Optimized HDD (st1)** - suitable for frequently accessed, throughput intensive workloads
+ 
 **Cold HDD (sc1)** - suitable for less frequently accessed data (lowest cost)
 
 More information on properties/specifications of EBS volume types can be found [here](https://aws.amazon.com/ebs/volume-types/).
