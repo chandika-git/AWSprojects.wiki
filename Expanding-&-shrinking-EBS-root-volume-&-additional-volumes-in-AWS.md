@@ -307,59 +307,125 @@ The usable space is the file system space. Hence we need to increase the partiti
 
 There is no direct way to shrink/reduce the EBS volume size from 2GB to 1GB. However, it can be done by following the following way.
 
-## Create another EBs volume of 1GB size
+## Create another EBs volume of 1GB size 
 
 **EC2 console >> Volumes >> Create volume**
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0fde5a29-9798-4b7c-b1de-0f2c4ae3005e)
 
-Volume type : General purpose SSD (gp2)
-Size : 1 GB
-Availability Zone : AZ has to be the same as the instance's availability zone
+
+**Volume type** : General purpose SSD (gp2)
+
+**Size** : 1 GB
+
+**Availability Zone** : AZ has to be the same as the instance's availability zone
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/fcd0c9d7-4344-468b-82cc-8fbce3b26d6f)
+
+
+Tags 
+
+**Key : Name ; Value : docroot-1gb**
+
+Create volume
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4974a355-22e9-4c57-8e2b-576ac8af8cbf)
 
-Attach it to the instance
+
+## Attach it to the instance
+
+
+The new volume **docroot-1gb** is created and available in the volumes list
+
+EC2 console >> Volumes >> Select the volume **docroot-1gb** that we have created now >> Actions >> Attach volume
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/8277e05e-eb86-4b25-a340-af02abb7d988)
 
+
+Select the **Instance** from the dropdown to which the created volume to be attached 
+
+Device name is auto populated **/dev/sdg**
+
+Click on **Attach volume**
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c4fc5081-4ed3-4499-9adf-bffffe021b27)
 
-Partition the volume
+
+## Partition the volume
+
+`lsblk` shows the list of disk volumes attached to the instance. /dev/xvdg is listed there
+
+Partition the disk using `fdisk /dev/xvdg`
+
+By default, one partition is created out of the disk volume /dev/xvdg. It is shown as partition /dev/xvdg1 in `lsblk`
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1b9dfe7e-12a2-4fec-a23a-0056bcf8474d)
 
 
-Format the volume
+## Format the volume
+
+New 1GB EBS volume is formatted in ext4 using `mkfs -t ext4 /dev/xvdg1`
+
+`lsblk -f` shows the file system type of all the file systems available
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/31db3bb6-dcdf-4dc7-ae30-d0d9955d53e4)
 
-Mount it on the temporary mount point
+
+## Mount it on the temporary mount point (/mnt)
+
+`mount /dev/xvdg1 /mnt` is used to mount the partition /dev/xvdg1 on /mnt
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/04674770-a1a8-42d2-ab4f-ee10860856d1)
 
 
-Copy the document root files to the new temporary mount point
+## Copy the document root files (2GB volume which was mounted on /var/www/html/) to the new temporary mount point
+
+After copying using cp command from 2GB volume which was mounted on /var/www/html/ to the newly created 1GB volume
+
+
+unmount the temporary mount point and unmount the /var/www/html mount point.
+
+Before unmounting apache doc root (/var/www/html), you are advised to stop apache and then do it.
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/9a3af3b0-8e09-4784-a446-cf2d8a4ca097)
+
+Edit the /etc/fstab file to change the disk volume of /var/www/html mount point from /dev/xvdf1 (2GB) to  /dev/xvdg1 (1GB).
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0df66bf7-da1b-4ab5-8b0e-0b6b31c20123)
+
+
+`mount -a` mount all the entries mentioned in /etc/fstab
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5f05dc6c-c53f-4e8f-a76c-545c110dc9a6)
 
-Detach and delete volume
+## Detach and delete the 2GB volume
+
+EC2 console >> Volumes >> Select the 2GB volume >> Actions >> detach volume >> Detach
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0ef84e78-2c01-49b7-83dc-a33ee9e67ca8)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/19559ace-c527-41fa-ae31-95ceef68aa78)
 
 
+It takes few seconds time to complete the detach process
+
+EC2 console >> Volumes >> Select the 2GB volume >> Actions >> Delete volume >> Delete
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/30fe0904-1a67-4969-93f8-c12116dd442e)
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5155c888-63c4-4406-94b1-f326278e36c9)
 
 
 
 # 5. How to shrink the size of root instance volume ?
 
-It is not possible to reduce/decrease the size of root volume/instance. Please refer the screenshots :
+It is not possible to **reduce/decrease the size of root volume/instance**. Please refer the screenshots :
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/563cc123-f336-4aef-b956-764add5e625a)
 
