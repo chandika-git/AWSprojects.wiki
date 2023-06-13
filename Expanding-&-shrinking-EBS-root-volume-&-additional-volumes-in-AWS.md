@@ -123,8 +123,78 @@ Deploying application
 
 # 2. How to increase the size of additional EBS volume in the EC2 instance ?
 
-# 3. How to shrink the size of additional EBS volume in the EC2 instance ?
+## Provision volume increase in AWS console
 
-# 4. How to increase the size of root instance volume ?
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d8cee38d-a5b3-40f9-94bc-8396aca74b02)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a762447a-dd09-436d-b397-5f08e99d910b)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/8924731d-e9be-4508-9d2c-2fbefc852b73)
+
+## Increase the volume size in the server 
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d7f91582-a999-406f-9da8-5062b26bd835)
+
+
+# 3. How to increase the size of root instance volume ?
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/6c6c828c-4782-482f-8582-efb7d088da9c)
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c357bed7-1d6a-45ef-99a6-ef27832e3a9f)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f09a5a94-4b3c-41b7-9642-97b6bac65c67)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0126efe8-64c8-409d-aa40-55ac476dec56)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4fecd418-7ce4-45c0-8869-eff54bd613b9)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ddb32977-5b26-47a3-876b-5e8400e541bf)
+
+
+# 4. How to shrink the size of additional EBS volume in the EC2 instance ?
+
+There is no direct way to shrink/reduce the EBS volume size from 2GB to 1GB. However, it can be done by following the following way.
+
+Create another EBs volume of 1GB size
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0fde5a29-9798-4b7c-b1de-0f2c4ae3005e)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/fcd0c9d7-4344-468b-82cc-8fbce3b26d6f)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4974a355-22e9-4c57-8e2b-576ac8af8cbf)
+
+Attach it to the instance
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/8277e05e-eb86-4b25-a340-af02abb7d988)
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c4fc5081-4ed3-4499-9adf-bffffe021b27)
+
+Partition the volume
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1b9dfe7e-12a2-4fec-a23a-0056bcf8474d)
+
+
+Format the volume
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/31db3bb6-dcdf-4dc7-ae30-d0d9955d53e4)
+
+Mount it on the temporary mount point
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/04674770-a1a8-42d2-ab4f-ee10860856d1)
+
+
+Copy the document root files to the new temporary mount point
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/9a3af3b0-8e09-4784-a446-cf2d8a4ca097)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0df66bf7-da1b-4ab5-8b0e-0b6b31c20123)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5f05dc6c-c53f-4e8f-a76c-545c110dc9a6)
+
+Detach and delete volume
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0ef84e78-2c01-49b7-83dc-a33ee9e67ca8)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/19559ace-c527-41fa-ae31-95ceef68aa78)
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/30fe0904-1a67-4969-93f8-c12116dd442e)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5155c888-63c4-4406-94b1-f326278e36c9)
+
+
 
 # 5. How to shrink the size of root instance volume ?
+
+It is not possible to reduce/decrease the size of root volume/instance. Please refer the screenshots :
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/563cc123-f336-4aef-b956-764add5e625a)
+
