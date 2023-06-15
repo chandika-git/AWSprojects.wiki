@@ -7,7 +7,7 @@ In this tutorial, we will see how the below tasks are done.
 * How to change the paid KMS customer managed keys to free KMS keys ?
 
 
-# Introduction about KMS
+# What is KMS
 
 KMS is a key management service of AWS using which we can enable keys for encrypting the data at rest in the storage services provided by AWS such as EBS, EFS, S3, RDS databases etc.
 
