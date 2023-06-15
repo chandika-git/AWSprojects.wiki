@@ -27,45 +27,144 @@ Now, we will see the use cases one by one.
 
 # How to create KMS customer managed keys(CMK) ?
 
+
+Navigate the **KMS console** in AWS console >> Click on **Customer managed keys** >> **Create key**
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7e290a60-2d55-4ff9-83a1-080efee3dcc0)
+
+
+
+**Key Type** : Symmetric
 
 NOTE : Amazon EBS supports only [symmetric KMS keys]. You cannot use an [asymmetric KMS key] to encrypt an Amazon EBS volume
 
+
+**Key usage** : Encrypt and decrypt
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/16cc45f7-108f-4923-add5-ca0ab243667b)
+
+
+**Key material origin** - KMS(recommended)
+
+If you have key material in hand, you can import the key using External **(Import key material)**
+
+
+**Regionality** : Single Region key
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/02953e0b-0698-4b5e-9ba5-13c061aecbc1)
+
+
+Under **Add labels** >> **Alias** as the key name. Eg : zomato/prod 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/56d9b184-f583-40c0-b404-95ec5b1e6646)
+
+
+
+**Define Key administrative permissions** >>  Select the IAM user to whom you want to provide Key administrator permission
+
+Key administrator is the one who can administer the key like enable/disable the key.
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/92442942-9d72-4d58-a1fb-b90066c4c23a)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/19d8bcac-bc22-405e-ab6a-9cc30f09d539)
+
+
+**Define key usage permission** >> Select the IAM user who can use the key for encrypting the resources
+
+
+Review the configuration and click **Finish**
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/3c9e2e80-255f-4b7c-ae76-205fb86c9b28)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e8c98a52-737f-4daa-b551-3766854d7295)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0731f21e-0d94-45f5-874e-c19d62ef3028)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7be9366b-06a9-4533-bff5-09c90cec2cb3)
+
+
+The key **zomato/prod** would list in the KMS console.
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1d7302dd-f8c9-453b-aec2-563cb871d4ea)
+
+
 
 
 # How to enable encryption on a EBS volume using the CMK ?
 
-Encryption can be enabled ONLY at the time of volume creation and EC2 instance creation.
+Encryption can be enabled ONLY **at the time of volume creation and EC2 instance creation**. 
+
+Let's see how to enable encryption for a root volume while the instance creation.
+
 
 ## Encrypting root volume at the time of instance creation
+
+Navigate to the EC2 console >> Instances >> Launch instances
+
+**Instance name** : webserver
+
+**AMI** : Amazon Linux
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0f6ee47d-9cf8-4997-ac90-c3e60fd32292)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/905413a6-d8c3-442d-88be-df52dac42fdc)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/8e372e73-fa2c-4d40-a415-63ba4bf4f4d0)
+
+
+**Instance type** : t2.micro
+
+**Key pair** : Select if you already have a key. Otherwise create  new kay pair
+
+**Security group** : Select if you already have a security group. Otherwise create security group
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1298b1da-3540-4f47-aff0-e40b8596495e)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/2eeee9a2-b46f-4372-bbf6-945550e2e31f)
+
+
+Since we are going to enable encryption for the root volume, Click on **Configure storage** >> Click **Advanced**
+
+Click on the **Expand** arrow near to Volume 1(AMI root) (8 GiB, EBS, General purpose SSD(gp3)). Now advanced configurations would come.
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/24c8f117-f39f-437a-8362-9f281e2cd181)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/93d4193f-c572-436e-99f4-6928474ee8dd)
+
+
+Encrypted Dropdown >> Select **encrypted**
+
+Select the KMS key **zomato/prod** from the dropdown. If you want to use amazon managed free key, select aws/ebs
+
+**Launch instance**
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d254ac73-da83-4101-b77c-74154e629c9b)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/fa7aa15a-3c35-4e0c-b392-eea6f4ee9e66)
+
+
+Instance would be launched and running. The root volume is encrypted using the customer managed key.
+
+The **storage section** of the instance shows the volume /dev/xvda is encrypted.
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b514f701-7f2c-4701-b26e-f3352b9dded9)
 
 
 ## Encrypting an additional EBS volume at the time of volume creation
 
+
+Here, we will see how to enable encryption for an additional EBS volume. 
+
+Navigate to **EC2 console** >> **Volumes** >> **Create volume**
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5299f959-a1e1-42a7-bfe3-ca0f031d881e)
+
+
+**Volume type** : General purpose SSD (gp2)
+
+Each volume type is suitable for different workloads. Please choose a correct one according to your requirement
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/692b319c-63c5-4cf3-b154-047b7b810778)
+
+
+Availability zone >> Select the availability zone in which the instance is created. EBS volumes must be present in the same availability zone
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/af48711d-d72e-41b6-80e0-eefd3086161a)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ef08b752-f254-4c1b-98cc-950599781566)
