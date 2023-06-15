@@ -103,7 +103,36 @@ Create a plain volume  with encryption disabled
 
 # How to change the paid KMS customer managed keys to free KMS keys ?
 
-Create a new volume with AWS managed keys encryption enabled
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/78932756-ffc5-490b-ac74-73ccdadcf478)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/846c7855-6194-4a98-b4d0-7907b4d34197)
+
+Snapshot of the CMK encrypted volume
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/49732846-78e7-4ef3-a853-33d918100025)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f3a6d8a5-3316-4c75-b1ff-8ed98780f60e)
+
+Create a new volume with AWS managed keys encryption enabled from the snapshot 
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/aefa9345-daa5-4824-97da-0a41d46af570)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/72af2f3c-50cc-4e99-8726-e4d6f484309b)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/16ea215b-edb4-4caa-a6b0-da4985b34776)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/659f10a6-64e0-4ab2-8490-09d5656570de)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/de710bd0-24d4-4a75-ac04-22258258ccf6)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/fe3aa908-c1ee-4745-81e6-40c496720509)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ec733b7b-216a-4f25-9332-b9dc1440e7f0)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b476279e-d3ae-4ce5-b542-38609b3756f0)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/2a7e36d4-0154-4e97-b61b-2fdbb10ee4cb)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ff056270-effa-44ad-a539-245aafb58cdc)
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/384ce485-6c7a-43d1-a211-ec683018080c)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/91892f87-58dd-4855-b144-ee677dfb1a8b)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b5ed480f-7d42-4fd9-a4a5-0df9c7b8b5c8)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f86d72a6-a79d-4f81-b4df-ec323530907c)
+
+
+
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4cbf4577-8927-4a6d-a50c-6af10a1bdb4c)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/98f03f6b-f779-442f-9ec4-c27a84a271e4)
