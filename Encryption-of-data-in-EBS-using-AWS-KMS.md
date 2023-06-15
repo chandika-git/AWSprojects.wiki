@@ -131,25 +131,3 @@ Create a new volume with AWS managed keys encryption enabled from the snapshot
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f86d72a6-a79d-4f81-b4df-ec323530907c)
 
 
-
-
-
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4cbf4577-8927-4a6d-a50c-6af10a1bdb4c)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/98f03f6b-f779-442f-9ec4-c27a84a271e4)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/2f989e33-d834-42ae-bc32-e3979f5f96f4)
-
-Attach volume to the instance
-
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/3e222b3b-1aed-4e8c-bb97-b26e8c39fb3b)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1245f27f-76a9-4630-a738-8dea5de19b61)
-
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f4b8b12d-859d-4d3e-a21b-e0fdc2fa1181)
-
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5469aee0-e0b9-4605-ab42-acafbb67b3a6)
-
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/37426029-3bad-4550-a5de-c86dc3e294ea)
-
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/21a8bd1e-df97-4ba0-a998-e0d483ee5bdd)
-
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cdf40e8b-5fe0-4209-8bf6-96bdb2033a07)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/2555225e-50d9-41f5-b96a-2742064b14d8)
