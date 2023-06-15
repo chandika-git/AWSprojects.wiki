@@ -432,6 +432,6 @@ EC2 console >> Select the volume >> Actions >> **Delete volume**  >> Confirm del
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f86d72a6-a79d-4f81-b4df-ec323530907c)
 
 
-Thus, from the use cases we understood that encryption can be enabled only at the time of creation of the EBS volume or at the time instance creation in the case of root volume. Also, once a volume is encrypted, it cannot be disabled. All the resources that are the product of the encrypted volume like its snapshot, volume created from this snapshot is going to be encrypted volumes only.
+Thus, from the use cases we understood that **encryption can be enabled only at the time of creation of the EBS volume or at the time instance creation in the case of root volume**. Also, **once a volume is encrypted, it cannot be disabled**. All the resources that are the product of the encrypted volume like its snapshot, volume created from this snapshot is going to be encrypted volumes only.
 
 Hope the post is useful !
