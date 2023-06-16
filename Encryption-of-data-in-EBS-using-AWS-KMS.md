@@ -25,7 +25,7 @@ To encrypt and decrypt the data in the EBS volume,
 
 Now, we will see the use cases one by one.
 
-# How to create KMS customer managed keys(CMK) ?
+# Case 1 : How to create KMS customer managed keys(CMK) ?
 
 
 Navigate the **KMS console** in AWS console >> Click on **Customer managed keys** >> **Create key**
@@ -89,7 +89,7 @@ The key **zomato/prod** would list in the KMS console.
 
 
 
-# How to enable encryption on a EBS volume using the CMK ?
+# Case 2 : How to enable encryption on a EBS volume using the CMK ?
 
 Encryption can be enabled ONLY **at the time of volume creation and EC2 instance creation**. 
 
@@ -190,7 +190,7 @@ Enter the Name tag and **create volume**.
 
 
 
-# How to disable/remove encryption for an EBS volume ?
+# Case 3 : How to disable/remove encryption for an EBS volume ?
 
 Once encryption is enabled during the creation of the EBS volume, it is not possible to disable/remove the encryption. Every resource that is created from the encrypted volume like snapshot, volume from the snapshot etc., would be an encrypted one. 
 
