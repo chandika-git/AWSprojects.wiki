@@ -188,6 +188,7 @@ Make sure you have a key pair and security group in this region(N.Virginia).
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ff8305ac-00c7-4510-bf3c-13c9258ee365)
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/8b8c26a9-d1b3-4f12-b57c-dfe03668054b)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1ce84f70-461c-41fe-9abf-0fbcf785474e)
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/3c38017a-1899-409f-b6a1-bb21574ade21)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/fc021b53-97dd-4342-8b02-9f2019ab2828)
