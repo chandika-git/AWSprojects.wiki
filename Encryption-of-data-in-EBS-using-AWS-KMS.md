@@ -96,7 +96,7 @@ Encryption can be enabled ONLY **at the time of volume creation and EC2 instance
 Let's see how to enable encryption for a root volume while the instance creation.
 
 
-## Encrypting root volume at the time of instance creation
+## 1. Encrypting root volume at the time of instance creation
 
 Navigate to the EC2 console >> Instances >> Launch instances
 
@@ -146,7 +146,7 @@ The **storage section** of the instance shows the volume /dev/xvda is encrypted.
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b514f701-7f2c-4701-b26e-f3352b9dded9)
 
 
-## Encrypting an additional EBS volume at the time of volume creation
+## 2. Encrypting an additional EBS volume at the time of volume creation
 
 
 Here, we will see how to enable encryption for an additional EBS volume. 
@@ -198,7 +198,7 @@ For eg, we created docroot-1g EBS volume with encryption. If we create a snapsho
 
 But, it is possible to copy the plain text data from the encrypted volume to unencrypted volume by creating and attaching an unencrypted volume to the instance . Lets how to do this.
 
-## Create a plain **volume with encryption disabled**
+## 1. Create a plain **volume with encryption disabled**
 
 Disable checkbox **Encrypt this volume**
 
@@ -214,7 +214,7 @@ Give name tag to identify the volume with name.
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d49ad85d-a5d4-4534-972a-8c24964a0a0f)
 
 
-## Attaching the volume to EC2 instance
+## 2. Attaching the volume to EC2 instance
 
 Select the **unencrypted volume created** >> **Actions** >> **Attach volume** 
 
@@ -229,7 +229,7 @@ Select the **instance** to which volume is to be attached >> Attach volume
 
 
 
-## Partitioning, formatting and mounting the unencrypted volume
+## 3. Partitioning, formatting and mounting the unencrypted volume
 
 `lsblk` list the volumes attached to the instance. In order to effectively make use of the disk, we need to partition, format the file system and mount it to the instance.
 
@@ -251,7 +251,7 @@ xvdg is the unencrypted volume we created to copy the data from encrypted volume
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/6bb272b9-12ec-4dc6-ae68-bd68e79d4fc8)
 
 
-## Copying data from encrypted volume to unencrypted volume
+## 4. Copying data from encrypted volume to unencrypted volume
 
 Copy the data from present /var/www/html (encrypted volume) to unencrypted volume (/mnt). 
 
@@ -269,7 +269,7 @@ Now `df -h` shows the unencrypted volume is acting as the document root with the
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a15a996c-d9d0-410c-b7ed-adb90f5cc6eb)
 
 
-## Detaching and deleting the encrypted volume
+## 5. Detaching and deleting the encrypted volume
 
 After making sure the data is proper, we can detach the encrypted volume and delete it from the console as we no more need encryption on the EBS volume
 
@@ -296,7 +296,7 @@ Confirm **Delete**
 
 
 
-# How to change the paid KMS customer managed keys to free KMS keys ?
+# Case 4 : How to change the paid KMS customer managed keys to free KMS keys ?
 
 
 When a requirement arise that the customer wahts to get rid of paid encryption keys but still want the encryption to be enabled for free, then it is not possible to change the keys after the encryption is enabled.
@@ -305,7 +305,7 @@ However, we can create a snapshot of the encrypted volume which would also be en
 
 Follow the below steps to guide the same.
 
-## Create snapshot of the encrypted volume
+## 1. Create snapshot of the encrypted volume
 
 
 The screenshot shows that the instance has root volume (8GB) and an EBS volume (1gb). Both are encrypted.
@@ -337,7 +337,7 @@ Give **Name tag** as docroot-1g to identify the snapshot with name easily.
 
 
 
-## Create a new volume with AWS managed keys encryption enabled from the snapshot 
+## 2. Create a new volume with AWS managed keys encryption enabled from the snapshot 
 
 
 Navigate to **EC2 console** >> **Snapshots** >> Select the snapshot **docroot-1g** >> **Actions** >> **Create volume from snapshot**
@@ -371,7 +371,7 @@ The volume **docroot-1g-free-encryption** is created with KMS key alias as **aws
 
 
 
-## Attach volume (AWS managed key encrypted) to the instance
+## 3. Attach volume (AWS managed key encrypted) to the instance
 
 EC2 console >> Select the volume >> Actions >> **Attach volume**
 
@@ -383,7 +383,7 @@ Select the instance to which the volume is to be attached >> **Attach volume**
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b476279e-d3ae-4ce5-b542-38609b3756f0)
 
 
-## Mounting the volume in place of /var/www/html/ (customer managed key encrypted volume)
+## 4. Mounting the volume in place of /var/www/html/ (customer managed key encrypted volume)
 
 `lsblk` shows xvdb as the CMK encrypted volume and xvdf as the aws managed key encrypted volume
 
@@ -403,7 +403,7 @@ Edit the /etc/fstab (vi /etc/fstab) as **/dev/xvdb1 to /dev/xvdf1**
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ff056270-effa-44ad-a539-245aafb58cdc)
 
 
-## Detaching old volume
+## 5. Detaching old volume
 
 As the aws encrypted volume is attached and made live to the instance, we are going to detach the CMK managed volume and delete it in order to avoid the billing for the encryption keys.
 
@@ -418,7 +418,7 @@ Confirm **Detach**
 
 
 
-## Delete old volume
+## 6. Delete old volume
 
 EC2 console >> Select the volume >> Actions >> **Delete volume**  >> Confirm delete
 
@@ -426,7 +426,7 @@ EC2 console >> Select the volume >> Actions >> **Delete volume**  >> Confirm del
 
 
 
-## Understanding the instance now has 2 volumes, one is root volume (8GB) and another volume 1GB (aws managed free  key encrypted)
+## 7. Understanding the instance now has 2 volumes, one is root volume (8GB) and another volume 1GB (aws managed free  key encrypted)
 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f86d72a6-a79d-4f81-b4df-ec323530907c)
