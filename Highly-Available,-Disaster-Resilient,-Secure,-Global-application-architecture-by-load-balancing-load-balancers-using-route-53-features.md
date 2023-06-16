@@ -90,22 +90,107 @@ ALB creation involves creating target group by registering instances to the targ
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7a14273d-119b-49f8-8ff8-dba9024133a9)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/6fa4b357-776b-4bc9-b016-c1ccc24a09a3)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/3bf0ea38-eab8-4661-828f-4396f8bd2b55)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b8cefa23-2833-4380-9a12-60484a9c2379)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/84da56b8-5b11-4d1c-b9ec-3636be2c1d0f)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/46b47cd5-1e15-4c4f-ad5d-8cc008ac279f)
 
 
 # Step 2 : Configuring ALB in N.Virginia region
+
+Change the AWS console to N.Virginia region.
+
+Make sure you have a key pair and security group in this region(N.Virginia).
+
 ## 1. Creating 2 Instances across multiple AZs in N.Virginia
+
+### Instance 1 creation
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cc38c288-b4f4-4988-89ba-a719621bf0b9)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/63a1987c-3c9c-44b5-9539-881b41d8fd18)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/50b70246-9770-4f2b-9a7e-6ddde26c6cfb)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/da2fa722-fe38-48e6-86aa-5a5462aaed5d)
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a76c8bcd-1dbd-4fd0-bc00-c28e62cc944c)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a0bcc3e7-1351-4895-a740-aa214899c9fc)
+
+### Instance 2 creation
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5dbe746c-8de4-4243-a05a-59e2a13164ae)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a224cdb8-809e-4054-81e9-c00bd61ec27c)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/732a293d-fd6f-457e-8057-da2eccde561b)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5b75e182-7b0d-4867-bcb3-3a0f9387e023)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/2a1a4d55-968c-44b4-aa7f-481833bed367)
+
 
 
 ## 2. Creating Target group
-## 3. Creating ALB
-## 4. Request ACM certificate
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/758fcc46-7291-4126-ac98-a810ef6c68f2)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f1ba6778-95b9-4d72-b53a-67676f11a7eb)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5cab05bd-7ec0-4e2b-ac20-f90fdea0d8cf)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/2792fb41-967d-45b7-8a1c-d50a3c6f9415)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0370651d-5cc1-4f8f-bf47-bfa27008fe24)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/3334620f-12cb-4573-a828-01a3fedc1aad)
+
+
+
+
+
+## 3. Request ACM certificate
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f7914605-189f-4849-a42c-d9172090d88e)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cfc3a2f7-edf9-4f3b-89d6-a0c4fa6a6854)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/88ef3a2b-3f3e-44eb-a2aa-dfff14332df9)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/01bfc049-e304-4733-bab5-2abc62081b2c)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c8f40758-4554-4fd5-84ca-4b631e4e7a74)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/79433b20-ac38-47e3-a86d-b1c27fcaa7a9)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/6e7f61cc-1621-4ab9-a639-96ec90bb9006)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/22f7b0d5-5a99-4e96-b6af-a7304122b520)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0a6c01bf-cdcf-4092-b378-751406a975fe)
+
+
+## 4. Creating ALB
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/9f287a85-ee13-40a9-87c0-3578da693d3b)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ff6b764e-216c-4359-b931-d6ce9ac57e6e)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cb1cd354-c4aa-4808-a658-bdb9f969f009)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7f55b211-1aa2-42df-96f1-e8f354d8538f)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/44840578-0226-492b-9a71-c91cd423975b)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/62e44382-0656-435f-be0a-cd5f46b7d100)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a9c8c616-66cb-4a30-9f7d-53336005b16e)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c372cd92-33da-408f-988b-8f7935432207)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/deb59744-c238-4aea-ab09-1dad29ecb37a)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/073d1031-662a-4f49-86cb-2ca0ef59ce1d)
+
+
 ## 5. Securing the ALB endpoint
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/474ce16e-d386-452c-bd47-b101eadbea32)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/82db70b4-b100-4df7-9b17-687b30cbc45b)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d682f88e-fa99-40da-8d2d-a7b90d4425f0)
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/86eb7c24-2485-49c9-977a-c4d7a78257e5)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/662c9566-421b-47a2-976f-b2da69fcf81e)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c7e9963f-6a6e-489b-b113-90f1ec7178b5)
+
 
 # Step 3 : Configuring weighted routing policy in route53
 
 
 
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0a67f574-fa1c-4284-9f8b-5595fb208af8)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ab08d207-8120-4a11-bcd6-e2029bbf3425)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f20ed487-9f73-497b-8267-8e5bc9f8d971)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4cd87d44-db24-4ea7-befd-cfcef440558f)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/01383e5b-fc38-4a77-b770-300b3e40a13e)
 
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ff8305ac-00c7-4510-bf3c-13c9258ee365)
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/8b8c26a9-d1b3-4f12-b57c-dfe03668054b)
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/3c38017a-1899-409f-b6a1-bb21574ade21)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/fc021b53-97dd-4342-8b02-9f2019ab2828)
 
 
 
