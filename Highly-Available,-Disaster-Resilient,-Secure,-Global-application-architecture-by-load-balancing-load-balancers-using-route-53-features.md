@@ -355,6 +355,24 @@ Make sure you have a key pair and security group in this region(N.Virginia).
 
 ### Instance 1 creation
 
+
+EC2 management console >> Instances >> Launch Instances
+
+Name : ohio-1
+
+AMI : Amazon Linux
+
+
+**Instance type** : t2.micro
+
+**Key pair** : Choose existing if not create a new one
+
+
+**Security group** : Choose existing if not create a new one
+
+
+**Configure storage** : A minimum of 8GB is created as root volume
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cc38c288-b4f4-4988-89ba-a719621bf0b9)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/63a1987c-3c9c-44b5-9539-881b41d8fd18)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/50b70246-9770-4f2b-9a7e-6ddde26c6cfb)
@@ -365,6 +383,23 @@ Make sure you have a key pair and security group in this region(N.Virginia).
 
 ### Instance 2 creation
 
+
+**EC2 management console >> Instances >> Launch Instances**
+
+**Name** : ohio-2
+
+**AMI** : Amazon Linux
+
+**Instance type** : t2.micro
+
+**Key pair** : Choose existing if not create a new one
+
+**Security group** : Choose existing if not create a new one
+
+
+**Configure storage** : A minimum of 8GB is created as root volume
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5dbe746c-8de4-4243-a05a-59e2a13164ae)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a224cdb8-809e-4054-81e9-c00bd61ec27c)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/732a293d-fd6f-457e-8057-da2eccde561b)
@@ -374,6 +409,58 @@ Make sure you have a key pair and security group in this region(N.Virginia).
 
 
 ## 2. Creating Target group
+
+
+
+**EC2 management console >> Target groups >> Create target group**
+
+
+
+
+**Choose a target type** : Instance
+
+
+**Target group name** : ohio-tg
+
+**Protocol** : HTTP
+
+**Port** : 80
+
+**VPC** : default VPC
+
+**Protocol version** : HTTP1
+
+
+
+
+**Health check protocol** : HTTP
+
+**Health check path** : /index.php
+
+
+
+
+**Health check port** : Traffic port
+
+**Healthy threshold** : 2
+
+**Unhealthy threshold** : 2
+
+**Timeout** : 5
+
+**Interval** : 30 seconds
+
+
+Click **Next**
+
+
+
+**Register targets** from the available instances list
+
+Click on **Include as pending below**
+
+**Create target group**
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/758fcc46-7291-4126-ac98-a810ef6c68f2)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f1ba6778-95b9-4d72-b53a-67676f11a7eb)
@@ -388,6 +475,36 @@ Make sure you have a key pair and security group in this region(N.Virginia).
 
 ## 3. Request ACM certificate
 
+
+Make sure you are in the ohio region
+
+Navigate to **AWS certificate manager** (ACM) >> **Request a certificate**
+
+Click on **Request a public certificate** >> Next
+
+
+
+
+**Fully qualified domain name** : Enter the domain name on which the application is going to be available for the public
+
+
+**Validation method** : DNS validation
+
+
+**Key algorithm** : RSA 2048
+
+Click on **Request**
+
+Click on the **certificate ID** which status shows pending validation
+
+
+Click on **create records in Route 53** >> Create records
+
+
+
+Now the **DNS validation** has been done and the certificate is now in **Issued** status
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f7914605-189f-4849-a42c-d9172090d88e)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cfc3a2f7-edf9-4f3b-89d6-a0c4fa6a6854)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/88ef3a2b-3f3e-44eb-a2aa-dfff14332df9)
@@ -400,6 +517,51 @@ Make sure you have a key pair and security group in this region(N.Virginia).
 
 
 ## 4. Creating ALB
+
+
+
+Navigate to **EC2 management console >> Load balancers >> Create load balancer**
+
+Click on **Create** under **Application Load Balancer**
+
+
+
+**Load balancer name** : ohio-alb
+
+**Scheme** : Internet facing
+
+**Ip address type** : IPv4
+
+
+**VPC** : Select the default VPC
+
+**Mappings** : Select the subnets in which your target groups resides  us-east-2a & us-east-2b
+
+
+**Security groups** : Choose a suitable security if you have any otherwise create one
+
+
+
+
+**Listeners and routing **
+
+
+**Protocol** : HTTPS
+
+**Port** : 443
+
+**Default action** : Forward to target group **ohio-tg**
+
+
+
+
+
+
+Security listener settings 
+
+Default SSL/TLS certificate >> **From ACM** >> Select the **certificate** that we requested from the drop down
+
+Click on **create load balancer**
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/9f287a85-ee13-40a9-87c0-3578da693d3b)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ff6b764e-216c-4359-b931-d6ce9ac57e6e)
@@ -415,6 +577,36 @@ Make sure you have a key pair and security group in this region(N.Virginia).
 
 ## 5. Securing the ALB endpoint
 
+
+
+Now, we are going to allow the HTTPS request only for the ALB endpoint. So we are going to forward all the HTTP requests to HTTPs requests.
+
+Go inside the settings of the load balancer that we have created **ohio-alb**
+
+Click on the **Listeners** tab >> **Add listener**
+
+
+Listener details
+
+**Protocol** : HTTP
+
+**Port** : 80
+
+**Default actions** : Redirect 
+
+Redirect info : **Protocol : HTTPS, Port : 443 >> Click add**
+
+
+
+We are going to set rules in the listener to **match the requests with the request header** and return a fixed site not found error for requests that does not contain the host header as **shop.chandika.tech**
+
+
+ALB >> **Listeners >> Select HTTPS:443 >> Actions >> Manage rules**
+
+
+IF (all match) - Host header is **shop.chandika.tech **
+
+THEN - Forward to - Target group **ohio-tg**
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/474ce16e-d386-452c-bd47-b101eadbea32)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/82db70b4-b100-4df7-9b17-687b30cbc45b)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d682f88e-fa99-40da-8d2d-a7b90d4425f0)
