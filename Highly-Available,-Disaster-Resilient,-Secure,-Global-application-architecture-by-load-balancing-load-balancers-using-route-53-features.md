@@ -217,29 +217,132 @@ Now the **DNS validation** has been done and the certificate is now in **Issued*
 ## 4. Creating ALB
 
 
+Navigate to **EC2 management console >> Load balancers >> Create load balancer**
+
+Click on **Create** under **Application Load Balancer**
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/8dca3503-6d1b-4d71-a07d-bad587a93cde)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/952593cb-9b39-48c8-87d7-38c010eacb0e)
+
+
+**Load balancer name** : ohio-alb
+
+**Scheme** : Internet facing
+
+**Ip address type** : IPv4
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/54974c65-01f7-44db-9b01-54da0ea88b9b)
+
+
+
+**VPC** : Select the default VPC
+
+**Mappings** : Select the subnets in which your target groups resides  us-east-2a & us-east-2b
+
+
+**Security groups** : Choose a suitable security if you have any otherwise create one
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/fb5915d0-8664-4ac1-a3f1-dd24ed14d546)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/454bb8f1-e40c-42e7-9963-d31be1a15055)
+
+
+**Listeners and routing **
+
+
+**Protocol** : HTTPS
+
+**Port** : 443
+
+**Default action** : Forward to target group **ohio-tg**
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/354a2fa8-f075-4347-9978-56360f727223)
+
+
+
+Security listener settings 
+
+Default SSL/TLS certificate >> **From ACM** >> Select the **certificate** that we requested from the drop down
+
+Click on **create load balancer**
+
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/8915e186-3b0a-4519-86a3-6593030dbc58)
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/14ffc2b4-cfe5-4ef2-8037-74543001fd8d)
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/76723b45-fa4f-4883-8294-ee7dbbef8194)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cbb11887-c2d0-499a-8fe8-40dc84783d19)
+
 
 
 ## 5. Securing the ALB endpoint
 
+Now, we are going to allow the HTTPS request only for the ALB endpoint. So we are going to forward all the HTTP requests to HTTPs requests.
+
+Go inside the settings of the load balancer that we have created **ohio-alb**
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d0432da1-ab48-4f44-b5ae-f89baa6d77df)
 
+
+
+Click on the **Listeners** tab >> **Add listener**
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7a14273d-119b-49f8-8ff8-dba9024133a9)
+
+
+
+Listener details
+
+**Protocol** : HTTP
+
+**Port** : 80
+
+**Default actions** : Redirect 
+
+Redirect info : **Protocol : HTTPS, Port : 443 >> Click add**
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/6fa4b357-776b-4bc9-b016-c1ccc24a09a3)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/3bf0ea38-eab8-4661-828f-4396f8bd2b55)
+
+
+We are going to set rules in the listener to **match the requests with the request header** and return a fixed site not found error for requests that does not contain the host header as **shop.chandika.tech**
+
+
+ALB >> **Listeners >> Select HTTPS:443 >> Actions >> Manage rules**
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b8cefa23-2833-4380-9a12-60484a9c2379)
+
+
+IF (all match) - Host header is **shop.chandika.tech **
+
+THEN - Forward to - Target group **ohio-tg**
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/84da56b8-5b11-4d1c-b9ec-3636be2c1d0f)
+
+
+Edit the default rule 
+
+If (all match) - requests otherwise not routed
+
+THEN - **Return fixed response** - Site not found
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/46b47cd5-1e15-4c4f-ad5d-8cc008ac279f)
+
+
 
 
 # Step 2 : Configuring ALB in N.Virginia region
