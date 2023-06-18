@@ -22,15 +22,62 @@ ALB creation involves creating target group by registering instances to the targ
 
 ### Instance 1 creation
 
+
+Make sure you are in the **ohio region** of the console
+
+**EC2 management console >> Instances >> Launch Instances**
+
+**Name** : ohio-1
+
+**AMI** : Amazon Linux
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/273c39e0-be04-4392-9f8e-1445197ac640)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a4dcc9e9-d8ed-4f09-9fd3-721c9bc1ca58)
+
+
+
+**Instance type** : t2.micro
+
+**Key pair** : Choose existing if not create a new one
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/84f662fa-3cf9-4d45-a698-5f1cd0bf75e2)
+
+
+
+**Security group** : Choose existing if not create a new one
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e2dc6298-9bde-492e-b61b-74b4c3615850)
+
+
+**Configure storage** : A minimum of 8GB is created as root volume
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c5eeb4fd-e70a-4f67-ab3c-ccf39c3cf127)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/853524a0-c136-45a6-96bd-66f7935b0b5d)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/2539c1ab-79dd-483c-a771-0da1dd113ba1)
 
 ### Instance 2 creation
+
+**EC2 management console >> Instances >> Launch Instances**
+
+**Name** : ohio-2
+
+**AMI** : Amazon Linux
+
+**Instance type** : t2.micro
+
+**Key pair** : Choose existing if not create a new one
+
+**Security group** : Choose existing if not create a new one
+
+
+**Configure storage** : A minimum of 8GB is created as root volume
+
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/61723a00-cacb-4990-ab7b-754749bd866c)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1ce28917-2df8-4698-b4ca-ca0f4f691630)
@@ -41,12 +88,70 @@ ALB creation involves creating target group by registering instances to the targ
 
 ## 2. Creating Target group
 
+**EC2 management console >> Target groups >> Create target group**
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/834086ef-48ca-4bd8-9927-8a37158dabe4)
+
+
+**Choose a target type** : Instance
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7b788c93-0f5f-42cd-b3e7-cabfa76df02c)
+
+
+**Target group name** : ohio-tg
+
+**Protocol** : HTTP
+
+**Port** : 80
+
+**VPC** : default VPC
+
+**Protocol version** : HTTP1
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/15d0cc17-10bb-4983-93fd-3a6c12fbf7c7)
+
+
+
+**Health check protocol** : HTTP
+
+**Health check path** : /index.php
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/3a382b91-9673-4db3-82d7-99afc338775c)
+
+
+
+**Health check port** : Traffic port
+
+**Healthy threshold** : 2
+
+**Unhealthy threshold** : 2
+
+**Timeout** : 5
+
+**Interval** : 30 seconds
+
+
+Click **Next**
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1b22f656-65bf-4d86-add5-e1bc462c40a4)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/fbccea1c-f474-46d3-ad3f-0d9f38a58e99)
+
+
+
+**Register targets** from the available instances list
+
+Click on **Include as pending below**
+
+**Create target group**
+
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/bf8f5968-4652-495a-84df-ad5a5d7ce7fe)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4f0f327c-6a77-44c8-9d09-694c2bf6ec7a)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/3f54702c-b6ac-4e02-a2f6-962085c74091)
@@ -56,13 +161,55 @@ ALB creation involves creating target group by registering instances to the targ
 
 ## 3. Request ACM certificate
 
+Make sure you are in the ohio region
+
+Navigate to **AWS certificate manager** (ACM) >> **Request a certificate**
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b976ea8d-7f0e-48cc-9e64-025a20cdb71e)
+
+
+Click on **Request a public certificate** >> Next
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f6a4a41d-87c3-40bf-86cf-1bb27ec8e277)
+
+
+**Fully qualified domain name** : Enter the domain name on which the application is going to be available for the public
+
+
+**Validation method** : DNS validation
+
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0bae0f49-7ee3-4847-9ebb-099c49fdca00)
+
+
+**Key algorithm** : RSA 2048
+
+Click on **Request**
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/86760550-4439-4ce2-b702-e83c94ec14f4)
+
+
+Click on the **certificate ID** which status shows pending validation
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/fddb6cfd-2cb1-41c3-b67c-b666d55e7673)
+
+
+Click on **create records in Route 53** >> Create records
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/059b787b-20bf-4e86-967a-4ceb5ed84028)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b8f1b1df-ed78-4798-989c-f3b3325e2e75)
+
+
+
+Now the **DNS validation** has been done and the certificate is now in **Issued** status
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/80e7eddb-ed2b-4623-a131-cd278ef4a33c)
 
 
