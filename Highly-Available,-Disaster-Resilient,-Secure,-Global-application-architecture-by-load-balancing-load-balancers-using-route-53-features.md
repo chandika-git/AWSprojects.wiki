@@ -356,11 +356,17 @@ Make sure you have a key pair and security group in this region(N.Virginia).
 ### Instance 1 creation
 
 
-EC2 management console >> Instances >> Launch Instances
+**EC2 management console >> Instances >> Launch Instances**
 
-Name : ohio-1
+**Name** : Nvirginia-1
 
-AMI : Amazon Linux
+**AMI** : Amazon Linux
+
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cc38c288-b4f4-4988-89ba-a719621bf0b9)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/63a1987c-3c9c-44b5-9539-881b41d8fd18)
+
 
 
 **Instance type** : t2.micro
@@ -368,15 +374,26 @@ AMI : Amazon Linux
 **Key pair** : Choose existing if not create a new one
 
 
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/50b70246-9770-4f2b-9a7e-6ddde26c6cfb)
+
+
+
+
+
+
 **Security group** : Choose existing if not create a new one
+
+
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/da2fa722-fe38-48e6-86aa-5a5462aaed5d)
+
+
 
 
 **Configure storage** : A minimum of 8GB is created as root volume
 
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cc38c288-b4f4-4988-89ba-a719621bf0b9)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/63a1987c-3c9c-44b5-9539-881b41d8fd18)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/50b70246-9770-4f2b-9a7e-6ddde26c6cfb)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/da2fa722-fe38-48e6-86aa-5a5462aaed5d)
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a76c8bcd-1dbd-4fd0-bc00-c28e62cc944c)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a0bcc3e7-1351-4895-a740-aa214899c9fc)
@@ -386,9 +403,17 @@ AMI : Amazon Linux
 
 **EC2 management console >> Instances >> Launch Instances**
 
-**Name** : ohio-2
+**Name** : Nvirginia-2
 
 **AMI** : Amazon Linux
+
+
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5dbe746c-8de4-4243-a05a-59e2a13164ae)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a224cdb8-809e-4054-81e9-c00bd61ec27c)
+
+
 
 **Instance type** : t2.micro
 
@@ -397,13 +422,21 @@ AMI : Amazon Linux
 **Security group** : Choose existing if not create a new one
 
 
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/732a293d-fd6f-457e-8057-da2eccde561b)
+
+
+
+
+
+
 **Configure storage** : A minimum of 8GB is created as root volume
 
 
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5dbe746c-8de4-4243-a05a-59e2a13164ae)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a224cdb8-809e-4054-81e9-c00bd61ec27c)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/732a293d-fd6f-457e-8057-da2eccde561b)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5b75e182-7b0d-4867-bcb3-3a0f9387e023)
+
+
+Enter the userdata and click on **Launch instance**
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/2a1a4d55-968c-44b4-aa7f-481833bed367)
 
 
@@ -417,38 +450,12 @@ AMI : Amazon Linux
 
 
 
-**Choose a target type** : Instance
-
-
-**Target group name** : ohio-tg
-
-**Protocol** : HTTP
-
-**Port** : 80
-
-**VPC** : default VPC
-
-**Protocol version** : HTTP1
 
 
 
 
-**Health check protocol** : HTTP
-
-**Health check path** : /index.php
 
 
-
-
-**Health check port** : Traffic port
-
-**Healthy threshold** : 2
-
-**Unhealthy threshold** : 2
-
-**Timeout** : 5
-
-**Interval** : 30 seconds
 
 
 Click **Next**
@@ -463,10 +470,62 @@ Click on **Include as pending below**
 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/758fcc46-7291-4126-ac98-a810ef6c68f2)
+
+
+
+
+**Choose a target type** : Instance
+
+
+**Target group name** : nvirginia-tg
+
+**Protocol** : HTTP
+
+**Port** : 80
+
+**VPC** : default VPC
+
+
+**Health check settings**
+
+
+**Health check protocol** : HTTP
+
+**Health check path** : /index.php
+
+
+**Advanced health check settings** 
+
+
+**Health check port** : Traffic port
+
+**Healthy threshold** : 2
+
+**Unhealthy threshold** : 2
+
+**Timeout** : 5
+
+**Interval** : 30 seconds
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f1ba6778-95b9-4d72-b53a-67676f11a7eb)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5cab05bd-7ec0-4e2b-ac20-f90fdea0d8cf)
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/2792fb41-967d-45b7-8a1c-d50a3c6f9415)
+
+
+
+Select the target group **nvirginia-tg** which we created now >> Click on **register and deregister instance /IP targets**
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0370651d-5cc1-4f8f-bf47-bfa27008fe24)
+
+
+
+**Select the instances as targets** >> **Add to registered** >> **Save**
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/3334620f-12cb-4573-a828-01a3fedc1aad)
 
 
@@ -476,11 +535,22 @@ Click on **Include as pending below**
 ## 3. Request ACM certificate
 
 
-Make sure you are in the ohio region
+Make sure you are in the N-virginia region
 
 Navigate to **AWS certificate manager** (ACM) >> **Request a certificate**
 
 Click on **Request a public certificate** >> Next
+
+
+
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f7914605-189f-4849-a42c-d9172090d88e)
+
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cfc3a2f7-edf9-4f3b-89d6-a0c4fa6a6854)
+
 
 
 
@@ -491,9 +561,20 @@ Click on **Request a public certificate** >> Next
 **Validation method** : DNS validation
 
 
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/88ef3a2b-3f3e-44eb-a2aa-dfff14332df9)
+
+
+
+
 **Key algorithm** : RSA 2048
 
 Click on **Request**
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/01bfc049-e304-4733-bab5-2abc62081b2c)
+
+
+
 
 Click on the **certificate ID** which status shows pending validation
 
@@ -501,19 +582,18 @@ Click on the **certificate ID** which status shows pending validation
 Click on **create records in Route 53** >> Create records
 
 
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c8f40758-4554-4fd5-84ca-4b631e4e7a74)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/79433b20-ac38-47e3-a86d-b1c27fcaa7a9)
+
+
 
 Now the **DNS validation** has been done and the certificate is now in **Issued** status
 
 
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f7914605-189f-4849-a42c-d9172090d88e)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cfc3a2f7-edf9-4f3b-89d6-a0c4fa6a6854)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/88ef3a2b-3f3e-44eb-a2aa-dfff14332df9)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/01bfc049-e304-4733-bab5-2abc62081b2c)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c8f40758-4554-4fd5-84ca-4b631e4e7a74)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/79433b20-ac38-47e3-a86d-b1c27fcaa7a9)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/6e7f61cc-1621-4ab9-a639-96ec90bb9006)
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/22f7b0d5-5a99-4e96-b6af-a7304122b520)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0a6c01bf-cdcf-4092-b378-751406a975fe)
+
 
 
 ## 4. Creating ALB
@@ -526,19 +606,25 @@ Click on **Create** under **Application Load Balancer**
 
 
 
-**Load balancer name** : ohio-alb
+
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/9f287a85-ee13-40a9-87c0-3578da693d3b)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ff6b764e-216c-4359-b931-d6ce9ac57e6e)
+
+
+
+
+**Load balancer name** : nvirginia-alb
 
 **Scheme** : Internet facing
 
 **Ip address type** : IPv4
 
 
-**VPC** : Select the default VPC
 
-**Mappings** : Select the subnets in which your target groups resides  us-east-2a & us-east-2b
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cb1cd354-c4aa-4808-a658-bdb9f969f009)
 
-
-**Security groups** : Choose a suitable security if you have any otherwise create one
 
 
 
@@ -550,7 +636,20 @@ Click on **Create** under **Application Load Balancer**
 
 **Port** : 443
 
-**Default action** : Forward to target group **ohio-tg**
+
+**VPC** : Select the default VPC
+
+**Availability zones** : Select the subnets in which your target groups resides  us-east-1a & us-east-1b
+
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7f55b211-1aa2-42df-96f1-e8f354d8538f)
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/44840578-0226-492b-9a71-c91cd423975b)
+
+
+
 
 
 
@@ -561,18 +660,45 @@ Security listener settings
 
 Default SSL/TLS certificate >> **From ACM** >> Select the **certificate** that we requested from the drop down
 
-Click on **create load balancer**
 
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/9f287a85-ee13-40a9-87c0-3578da693d3b)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ff6b764e-216c-4359-b931-d6ce9ac57e6e)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/cb1cd354-c4aa-4808-a658-bdb9f969f009)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7f55b211-1aa2-42df-96f1-e8f354d8538f)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/44840578-0226-492b-9a71-c91cd423975b)
+
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/62e44382-0656-435f-be0a-cd5f46b7d100)
+
+
+
+**Security groups** : Choose a suitable security if you have any otherwise create one
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a9c8c616-66cb-4a30-9f7d-53336005b16e)
+
+
+
+**Configure routing **
+
+**Target group** : Select existing
+
+**Name** : Nvirginia-tg
+
+**Next** : register targets
+
+Select the instances >> register targets
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c372cd92-33da-408f-988b-8f7935432207)
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/deb59744-c238-4aea-ab09-1dad29ecb37a)
+
+
+Click on **create** to load balancer
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/073d1031-662a-4f49-86cb-2ca0ef59ce1d)
+
 
 
 ## 5. Securing the ALB endpoint
@@ -581,9 +707,16 @@ Click on **create load balancer**
 
 Now, we are going to allow the HTTPS request only for the ALB endpoint. So we are going to forward all the HTTP requests to HTTPs requests.
 
-Go inside the settings of the load balancer that we have created **ohio-alb**
+Go inside the settings of the load balancer that we have created **nvirginia-alb**
 
 Click on the **Listeners** tab >> **Add listener**
+
+
+
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/474ce16e-d386-452c-bd47-b101eadbea32)
+
 
 
 Listener details
@@ -598,45 +731,133 @@ Redirect info : **Protocol : HTTPS, Port : 443 >> Click add**
 
 
 
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/82db70b4-b100-4df7-9b17-687b30cbc45b)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d682f88e-fa99-40da-8d2d-a7b90d4425f0)
+
+
+
+
 We are going to set rules in the listener to **match the requests with the request header** and return a fixed site not found error for requests that does not contain the host header as **shop.chandika.tech**
 
 
-ALB >> **Listeners >> Select HTTPS:443 >> Actions >> Manage rules**
+ALB >> **Listeners >> Select HTTPS:443 >> View/edit rules**
+
+
+
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/86eb7c24-2485-49c9-977a-c4d7a78257e5)
+
+
 
 
 IF (all match) - Host header is **shop.chandika.tech **
 
-THEN - Forward to - Target group **ohio-tg**
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/474ce16e-d386-452c-bd47-b101eadbea32)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/82db70b4-b100-4df7-9b17-687b30cbc45b)
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d682f88e-fa99-40da-8d2d-a7b90d4425f0)
+THEN - Forward to - Target group **nvirginia-tg**
 
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/86eb7c24-2485-49c9-977a-c4d7a78257e5)
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/662c9566-421b-47a2-976f-b2da69fcf81e)
+
+
+
+Edit the default rule 
+
+If (all match) - requests otherwise not routed
+
+THEN - **Return fixed response** - Site not found
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c7e9963f-6a6e-489b-b113-90f1ec7178b5)
 
 
 # Step 3 : Configuring weighted routing policy in route53
 
 
+In order to load balancer the load balancers like we have 2 load balancers at the backend and we have to route the requests that comes for our application to any of the load balancer. Thus ensuring high availability if one load balancer does not work, another load balancer might process the requests.
+
+For this we will make use of weighted routing policy of the AWS route 53 service. We will set 50:50 weight for both the load balancers so that half of the requests are handled by ohio-alb and half by nvirginia-alb
+
+Navigate to **AWS route 53 console >> Hosted zones >> Chandika.tech**
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0a67f574-fa1c-4284-9f8b-5595fb208af8)
+
+
+Click on **create record**
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ab08d207-8120-4a11-bcd6-e2029bbf3425)
+
+
+
+**Record name** : shop.chandika.tech
+
+Enable **alias** (which will create record to the ALB endpoint and which will also adjust the record automatically to the ALB endpoint if any changes in the end point name)
+
+
+**Route traffic to** : Alias to application and classic load balancer
+
+**Region** : us-east-2 (ohio)
+
+Select the **ALB endpoint name**
+
+**Routing policy** : Weighted
+
+**Weight** : 50
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f20ed487-9f73-497b-8267-8e5bc9f8d971)
+
+
+Add the second record
+
+**Record name** : shop.chandika.tech
+
+Enable **alias** (which will create record to the ALB endpoint and which will also adjust the record automatically to the ALB endpoint if any changes in the end point name)
+
+
+**Route traffic to** : Alias to application and classic load balancer
+
+**Region** : us-east-1 (N.virginia)
+
+Select the **ALB endpoint name**
+
+**Routing policy** : Weighted
+
+**Weight** : 50
+
+Create records
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4cd87d44-db24-4ea7-befd-cfcef440558f)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/01383e5b-fc38-4a77-b770-300b3e40a13e)
 
 
+
+**From this architecture working, we understand that the requests are routed to 2 ALB's equally at the DNS level and then once each ALB receives a request, it again forwards the request to its target group which contains 2 registered instances. By the round robin algorithm, each request that comes to the ALB is getting forwarded to each instances consequently.**
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/ff8305ac-00c7-4510-bf3c-13c9258ee365)
 
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/8b8c26a9-d1b3-4f12-b57c-dfe03668054b)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1ce84f70-461c-41fe-9abf-0fbcf785474e)
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/3c38017a-1899-409f-b6a1-bb21574ade21)
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/fc021b53-97dd-4342-8b02-9f2019ab2828)
 
 
+**DNS level load balancing** is done via the **weighted routing policy** of route 53. We can also use **failover routing policy** to use automatic failover if one region is down due to disasters, another region would be available to handle the requests.
 
+Since application is deployed in multiple regions, we can use geolocation or latency routing policies to make it faster for its global users.
+
+**Application level load balancing** is done via the 2 application load balancers which further load balance its request to two of its targets.
+
+
+Thus this architecture is going to be **highly available, disaster resilient, secure and global**. 
+
+Thank you !
 
 
 
