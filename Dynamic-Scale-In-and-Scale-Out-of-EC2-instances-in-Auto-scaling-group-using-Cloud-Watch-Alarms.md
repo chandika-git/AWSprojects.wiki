@@ -49,6 +49,14 @@
 
 # Step 3 : Creation of Cloud Watch Alarm (Load_Spike_Alarm) to Scale-Out and SNS alert when load spike
 
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b63e1533-3307-4b5e-a32d-fbaf4f9c8ade)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/69fcd6a1-8390-4e7d-b7f6-5379e03c496f)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/fc85e925-5a63-47a4-b6fc-964390b6f82e)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0811f42d-54d3-4b05-98d6-71e726b964b1)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/fb0c146d-e45e-45c9-bd36-2fa6d0abb13d)
+
+
 # Step 4 : Creation of Cloud Watch Alarm (Load_Normal_Alarm) to Scale-In and SNS alert when load is normal
 
 # Step 5 : Add a Dynamic Scaling Policy (Scale-in-policy) to ASG when Load_Spike_Alarm rise
