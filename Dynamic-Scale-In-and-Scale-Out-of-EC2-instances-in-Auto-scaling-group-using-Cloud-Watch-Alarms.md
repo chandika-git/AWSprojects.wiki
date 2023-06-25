@@ -6,6 +6,8 @@ When Average CPU utilization is coming down below 30%, another cloud watch alarm
 
 Since Auto Scaling group is of no cost, the bill is charged only for the instances that the auto scaling group creates based on its running minutes.
 
+Scale-in  and Scale-out are the terms we use in horizontal scaling such as distributed systems. Scale-out refers to adding components to the existing system and scale-in refers to detaching/reducing components from the existing system.
+
 Below are the steps involved in configuring this system.
 
 
@@ -42,35 +44,177 @@ We will go through each steps one by one.
 
 # Step 1 : Creation of Launch Template
 
+Launch template is a template or configuration information of the instances that the Auto scaling group creates dynamically as per the policies set.
+
+
+Navigate to the EC2 management console >> Launch templates >> Create Launch template
+
+Launch template is the latest edition of launch configuration. In launch configuration, we can add multiple versions of the application whenever there is a new feature/version release, we can create a separate version under the same Launch template.
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/86841e5e-02d1-4226-8b71-8591618e70e4)
+
+
+**Launch template name** : dynamic-scaling-lt
+
+**Template version description** : dynamic-scaling-version1
+
+Enable **Auto Scaling guidance : Select this if you intend to use this template with EC2 Auto Scaling**
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/6ee7028c-6ce7-4e9b-b94f-660f4ad8f600)
+
+
+Select the AMI as Amazon Linux
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b12818db-7a7e-4d9a-9a5c-a90fdaaed6d0)
+
+
+Instance type : t2.micro
+
+Key pair : Select existing one otherwise create new 
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a151bdb1-cff1-40cc-911b-a74fc4711245)
+
+
+Security group  : Select existing one otherwise create new 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/11f8c333-d4c8-4273-9486-788c787b27f0)
+
+
+EBS volumes : 8GB instance store/root volume is going to be attached to the instance
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e6db9cc9-3d8e-41b5-ae69-be8607fc770c)
+
+
+
+User data : A shell script which will install the commands at the instance boot time 
+
+Create Launch template
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1a99bfe0-a506-4bdd-8133-bb8d9e617113)
 
 
 # Step 2 : Creation of Auto Scaling Group with No scaling policies
 
+Navigate to EC2 management console >> Auto scaling >> Auto scaling groups >> Create Auto Scaling group
+
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b5f2c567-ee43-4ce3-a9a4-f9150b73c046)
+
+
+Choose launch template or configuration
+
+Auto scaling group name : dynamic-asg
+
+Launch template : Choose the launch template that we have created in the previous step from the drop down
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5b798eed-f198-4c37-973c-04f3ab46ccfe)
+
+
+Choose launch options 
+
+VPC : Choose the VPC as default. If you have a custom VPC created, choose that one
+
+Availability zones and subnets : Choose the Availability zones in which the Auto scaling group could create the instances
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/725481d2-5ae2-4cdf-b638-fdc01ab8eb8f)
+
+
+Configure advanced options 
+
+Load balancing  : No load balancer
+
+**Health checks** : always enabled
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/57fa479a-c18f-427a-93bf-fc4a6ec68c99)
+
+
+**Health check grace period** : ASG automatically checks the health of the instances under it, if any instance is created new, ASG skips the health check of the new instance for "Health check grace period". Default 300 sec
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e42437ba-9d38-4741-94ea-c65310dc4ed2)
+
+
+Additional settings 
+
+Monitoring **Enable group metrics collection within cloudWatch** - When you enable this, EC2 instance's resource utilization data points would be sent every minute.
+
+When basic monitoring(free) is enabled,  a service sends data points to CloudWatch every five minutes.
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/53db479e-d26b-4b62-aebc-845c49e59ec9)
+
+
+Configure group size and scaling policies
+
+Desired capacity : 1  (Represents the initial capacity of the Auto Scaling group at the time of creation)
+
+Min capacity : 1 (This is the maximum number of instances that your autoscaling group can have)
+
+Max capacity : 2 (This is the minimum number of instances that your autoscaling group required)
+
+
+Scaling policies : None
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/bed5143d-007b-4c81-806b-b406fe4c7b06)
+
+
+Add notifications 
+
+Notifications can be set in Auto scaling group to notify the administrator whenever there is an instance launch, terminates, error in launch or termination
+
+Click on Add notification
+
+Create a topic
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/02da8925-f5dd-4c93-8717-d785e4e56f48)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/93a5c6b1-e433-4ffb-8ebe-ea6a9ef9b403)
+
+
+Send a notification to : Subject or name of the topic
+
+With these recipients : Enter the email id to be notified
+
+Event types : Select all
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e5f564dd-02f4-4049-8b3b-c891c8a3f151)
+
+
+
+Add tags : Enter the tags that has to be attached to the instances that are going to be created by the Auto scaling group
+
+Name tag is mandatory to add in order to recognize the instances that are created by the Auto scaling group
+
+Key : Name
+
+Value : dynamic-scaling-ec2
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/434a451c-0fd4-48c7-b297-a810008f4056)
+
+
+Review the settings and create auto scaling group
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/be66e668-98fe-40f2-8865-6ea5606da2e5)
+
+
+When the auto scaling group is created, it launches the number of instances as specified in the desired capacity. Here, we mentioned desired capacity as 1, so one instance has been launched.
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0ac73b6f-c6ea-460b-a99f-bb38ddb52de8)
 
 
 # Step 3 : Creation of Cloud Watch Alarm (Load_Spike_Alarm) to Scale-Out and SNS alert when load spike
 
+
+Now that we have created an auto scaling group, we have to make the auto scaling group understand when to add/remove instances from its fleet. 
+
+We will need to add instances when the current capacity is not enough and will need some compute capacity to serve the application users. As cloudwatch system receives data points from the EC2 instances every minute 
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b63e1533-3307-4b5e-a32d-fbaf4f9c8ade)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/69fcd6a1-8390-4e7d-b7f6-5379e03c496f)
