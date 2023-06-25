@@ -1,3 +1,14 @@
+In this post, we will understand how auto scaling group scale-out and scale-in instances based on the cloud watch alarm triggering. 
+
+Considering that we have an auto scaling group with minimum and desired capacity of 1 and maximum capacity of 2 instances. When the Average CPU utilization reaches above 60%, a cloud watch alarm triggers and goes to in-alarm state, an action to scale-out(increasing) one more instance and an email alert is sent by SNS topic. 
+
+When Average CPU utilization is coming down below 30%, another cloud watch alarm triggers and goes to in-alarm state, an action of scale-in(decreasing) takes place and an email alert is sent by SNS topic.
+
+Since Auto Scaling group is of no cost, the bill is charged only for the instances that the auto scaling group creates based on its running minutes.
+
+Below are the steps involved in configuring this system.
+
+
 *  Creation of Launch Template
 
 *  Creation of Auto Scaling Group with No scaling policies
@@ -13,8 +24,19 @@
 *  Understanding how ASG's dynamic scaling add instances as per the load of the ASG
 
 
+### AWS services used 
+
+* EC2 Auto Scaling Group - As the name suggests, Auto scaling group automatically scales the workloads to a fleet of EC2 instances in order to make the application available and reliable. Auto Scaling group use the policy conditions that we define in it to scale the resources
+
+* EC2 instances - A virtual machine that run your application
+
+* Cloud watch - Cloud watch is a monitoring and resource metric collection service. It visualize the utilization metrics in the form of graphs.
+
+* Simple Notification Service (SNS) - It is a pub-sub model to send email alerts, mobile push notifications.
 
 
+
+We will go through each steps one by one.
 
 
 
