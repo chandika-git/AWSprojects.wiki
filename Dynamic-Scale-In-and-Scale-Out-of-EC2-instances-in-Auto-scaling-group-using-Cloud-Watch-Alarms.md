@@ -70,6 +70,26 @@
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b63e1533-3307-4b5e-a32d-fbaf4f9c8ade)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/69fcd6a1-8390-4e7d-b7f6-5379e03c496f)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4c96d7bf-c790-450d-9855-060f2f212b15)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/564ac297-04e8-4da7-86fb-e2ca8cfb6f9a)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/2bb07dd0-e5bd-4d36-96e1-6408d6b7b51e)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/37a3b9a4-be2e-4dca-9ac2-fc9abed2b82d)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1dd3b3cd-876c-4b9c-949a-2f0c2138a5f5)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f2184eb0-dfcd-415f-a473-fb9524bdef28)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f1603c4b-7c39-42fe-9ee1-7ac091fb477d)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/391f0794-9c21-4086-83ec-1458ab0921c9)
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f2da2102-badd-4d2d-8675-f516ec4ab099)
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7b42d3b0-004d-420c-b79c-17020c166adf)
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/48114432-4d30-45ab-a7b9-cd4ae072fa29)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/276a06d0-cc1f-4065-905d-8571404220c6)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/17d0a815-49bf-40d9-9e3a-7dd747481147)
+
+
+
+
 
 # Step 5 : Add a Dynamic Scaling Policy (Scale-in-policy) to ASG when Load_Spike_Alarm rise
 
