@@ -91,9 +91,20 @@
 
 
 
-# Step 5 : Add a Dynamic Scaling Policy (Scale-in-policy) to ASG when Load_Spike_Alarm rise
+# Step 5 : Add a Dynamic Scaling Policy (Scale-Out-Policy) to ASG when Load_Spike_Alarm rise
 
-# Step 6 : Add another Dynamic Scaling Policy (Scale-out-policy) to ASG when Load_Normal_Alarm rise
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/54ff3211-b5bf-46f7-b667-ef2e26b1dcc2)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/79092f9a-123e-41c0-a63f-bdcf3469b789)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/60e3a3ba-3d0b-4433-8fe0-49aee37b833a)
+
+
+# Step 6 : Add another Dynamic Scaling Policy (Scale-In-Policy) to ASG when Load_Normal_Alarm rise
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/db84a485-b765-4c31-83ac-abecc658d610)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/bdab59d9-0e8f-4369-a35d-c46519d32be2)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/936bd96b-e6cb-457d-9718-77c21b37f0c2)
+
 
 # Step 7 : Understanding how ASG's dynamic scaling add instances as per the load of the ASG
 
