@@ -55,9 +55,21 @@
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/fc85e925-5a63-47a4-b6fc-964390b6f82e)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0811f42d-54d3-4b05-98d6-71e726b964b1)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/fb0c146d-e45e-45c9-bd36-2fa6d0abb13d)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/59ae1de5-e7a0-48d8-831c-a75eca2ec0b2)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/07d9e9f3-b8e3-45ef-8349-468db652344a)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d1a57bbe-9b0c-430d-b6ff-afb6618751dd)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0d0d538a-fd9e-452e-9a38-d748b87e290b)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d6134d3a-5b8f-4e48-8a98-d1c7650d685e)
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/47b1a1d5-7587-4ebf-b2bc-09fb689ae84f)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1748ea98-324c-45de-a78d-d2e61d75b3a7)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7bb33895-0859-4584-9729-4414b04f0e24)
 
 
 # Step 4 : Creation of Cloud Watch Alarm (Load_Normal_Alarm) to Scale-In and SNS alert when load is normal
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b63e1533-3307-4b5e-a32d-fbaf4f9c8ade)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/69fcd6a1-8390-4e7d-b7f6-5379e03c496f)
 
 # Step 5 : Add a Dynamic Scaling Policy (Scale-in-policy) to ASG when Load_Spike_Alarm rise
 
