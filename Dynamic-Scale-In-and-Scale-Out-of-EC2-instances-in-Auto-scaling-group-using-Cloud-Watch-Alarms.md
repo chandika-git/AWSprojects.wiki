@@ -32,6 +32,19 @@
 # Step 2 : Creation of Auto Scaling Group with No scaling policies
 
 
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b5f2c567-ee43-4ce3-a9a4-f9150b73c046)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/5b798eed-f198-4c37-973c-04f3ab46ccfe)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/725481d2-5ae2-4cdf-b638-fdc01ab8eb8f)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/57fa479a-c18f-427a-93bf-fc4a6ec68c99)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e42437ba-9d38-4741-94ea-c65310dc4ed2)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/53db479e-d26b-4b62-aebc-845c49e59ec9)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/bed5143d-007b-4c81-806b-b406fe4c7b06)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/02da8925-f5dd-4c93-8717-d785e4e56f48)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/93a5c6b1-e433-4ffb-8ebe-ea6a9ef9b403)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e5f564dd-02f4-4049-8b3b-c891c8a3f151)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/434a451c-0fd4-48c7-b297-a810008f4056)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/be66e668-98fe-40f2-8865-6ea5606da2e5)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0ac73b6f-c6ea-460b-a99f-bb38ddb52de8)
 
 
 # Step 3 : Creation of Cloud Watch Alarm (Load_Spike_Alarm) to Scale-Out and SNS alert when load spike
