@@ -108,3 +108,17 @@
 
 # Step 7 : Understanding how ASG's dynamic scaling add instances as per the load of the ASG
 
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4b4a0f56-b5df-485c-98b3-b6a9ed9f05d6)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c50f9daa-d0db-4ddf-a641-58509562763d)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4cf21de8-65b5-4409-87aa-06b9477bfc6a)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d8da55ca-671c-49fe-957a-64ecd3d898c2)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/9aea91a5-87ff-472e-9fa7-2ce9135a2b2e)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/74e4fd5f-b111-4066-91f5-2b5f97b7c017)
+
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e93a24ab-8d47-4a30-a613-7e2c38265a18)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a76c5784-f2f3-4d11-b8f2-d78f7af438db)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b7b9f54a-825a-49ba-a192-319a461fedb0)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b9c9dde1-dd17-4e7e-ad45-f51e18761590)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c059db82-0a0e-44d1-9852-09ba6abecf62)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/065480ab-3337-49f6-96e1-5cd42124aac7)
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1de3c2f2-8187-4af2-a55a-2d678b2267a6)
