@@ -214,15 +214,51 @@ When the auto scaling group is created, it launches the number of instances as s
 
 Now that we have created an auto scaling group, we have to make the auto scaling group understand when to add/remove instances from its fleet. 
 
-We will need to add instances when the current capacity is not enough and will need some compute capacity to serve the application users. As cloudwatch system receives data points from the EC2 instances every minute 
+We will need to add instances when the current capacity is not enough and will need some compute capacity to serve the application users. As cloudwatch system receives data points from the EC2 instances every minute, cloud watch alarm would trigger when the CPU utilization reaches a threshold and when the cloud watch alarm is in the in-alarm state, it will add or reduce capacity depends on the settings we mentioned in the alarm actions.
+
+Navigate to cloud watch page in AWS management console
+
+Alarms >> Create alarm
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b63e1533-3307-4b5e-a32d-fbaf4f9c8ade)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/69fcd6a1-8390-4e7d-b7f6-5379e03c496f)
+
+Select Metric >> EC2 >> By Auto scaling group >> Select the Auto scaling group name "dynamic-asg" and metric name "CPUUtilization" >> Select metric
+ 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/fc85e925-5a63-47a4-b6fc-964390b6f82e)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0811f42d-54d3-4b05-98d6-71e726b964b1)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/fb0c146d-e45e-45c9-bd36-2fa6d0abb13d)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/59ae1de5-e7a0-48d8-831c-a75eca2ec0b2)
+
+
+Specify metric and conditions
+
+Metric name : CPUUtilization
+
+AutoScalingGroup Name : dynamic-asg
+
+Statistics : Average
+
+Period : 1minute
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/07d9e9f3-b8e3-45ef-8349-468db652344a)
+
+
+Conditions
+
+Threshold type : Static
+
+Whenever CPU Utilization is Greater/Equal than 50%
+
+Additional configuration
+
+Datapoints to alarm 3 out of 4
+
+Missing data treatment 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d1a57bbe-9b0c-430d-b6ff-afb6618751dd)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0d0d538a-fd9e-452e-9a38-d748b87e290b)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d6134d3a-5b8f-4e48-8a98-d1c7650d685e)
