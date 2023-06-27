@@ -282,15 +282,23 @@ Click Next
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d6134d3a-5b8f-4e48-8a98-d1c7650d685e)
 
+Once a SNS topic is created, you will receive an e-mail to subscribe the notification emails from AWS.
 
+![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1b368a95-4961-4eae-bbdb-a04ddcefb3d3)
 
 
 Click Next
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1748ea98-324c-45de-a78d-d2e61d75b3a7)
+
+Create Alarm
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7bb33895-0859-4584-9729-4414b04f0e24)
 
 
 # Step 4 : Creation of Cloud Watch Alarm (Load_Normal_Alarm) to Scale-In and SNS alert when load is normal
+
+Now, we are going to create another alarm to trigger when the load becomes normal and as a result, one instance or defined number of instances would be removed by the auto scaling group. Auto scaling group always ensures the desired capacity is in place.
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b63e1533-3307-4b5e-a32d-fbaf4f9c8ade)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/69fcd6a1-8390-4e7d-b7f6-5379e03c496f)
