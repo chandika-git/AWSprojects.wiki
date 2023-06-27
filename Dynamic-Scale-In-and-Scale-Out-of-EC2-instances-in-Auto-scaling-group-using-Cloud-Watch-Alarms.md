@@ -299,24 +299,102 @@ Create Alarm
 
 Now, we are going to create another alarm to trigger when the load becomes normal and as a result, one instance or defined number of instances would be removed by the auto scaling group. Auto scaling group always ensures the desired capacity is in place.
 
+Navigate to cloud watch page in AWS management console
+
+Alarms >> Create alarm
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b63e1533-3307-4b5e-a32d-fbaf4f9c8ade)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/69fcd6a1-8390-4e7d-b7f6-5379e03c496f)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4c96d7bf-c790-450d-9855-060f2f212b15)
+
+
+Select metric
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/564ac297-04e8-4da7-86fb-e2ca8cfb6f9a)
+
+
+Select EC2
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/2bb07dd0-e5bd-4d36-96e1-6408d6b7b51e)
+
+
+Select By Auto Scaling group
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/37a3b9a4-be2e-4dca-9ac2-fc9abed2b82d)
+
+
+Select Auto Scaling group name dynamic-asg and metric name CPUUtilization
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1dd3b3cd-876c-4b9c-949a-2f0c2138a5f5)
+
+
+Specify metric and conditions
+
+Metric name : CPUUtilization
+
+AutoScalingGroup Name : dynamic-asg
+
+Statistics : Average
+
+Period : 1minute
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f2184eb0-dfcd-415f-a473-fb9524bdef28)
+
+
+
+
+
+
+Conditions
+
+Threshold type : Static
+
+Whenever CPU Utilization is Greater/Equal than 50% (any percentage as per your requirement) - This decides when the average CPU usage exceeds 50%, Auto scaling group will add an instance
+
+Additional configuration
+
+Datapoints to alarm 3 out of 4
+
+Missing data treatment : Treat missing data as missing
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f1603c4b-7c39-42fe-9ee1-7ac091fb477d)
+
+
+Notification
+
+Alarm state trigger In alarm
+
+Send a notification to the following SNS topic : Create a new topic. If you have already, select that one
+
+Create a New topic : Load_Normal_Alarm
+
+Email ID : your email ID
+
+Click on Create topic
+
+Click Next
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/391f0794-9c21-4086-83ec-1458ab0921c9)
 
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/f2da2102-badd-4d2d-8675-f516ec4ab099)
+
+Click Next
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7b42d3b0-004d-420c-b79c-17020c166adf)
 
+Review and create alarm
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/48114432-4d30-45ab-a7b9-cd4ae072fa29)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/276a06d0-cc1f-4065-905d-8571404220c6)
+
+
+
+Cloud Watch >> Alarms >> List the alarms that we have created now 
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/17d0a815-49bf-40d9-9e3a-7dd747481147)
 
 
@@ -325,9 +403,29 @@ Now, we are going to create another alarm to trigger when the load becomes norma
 
 # Step 5 : Add a Dynamic Scaling Policy (Scale-Out-Policy) to ASG when Load_Spike_Alarm rise
 
+After we create the alarms, we are going to change the auto scaling policy to dynamic and  when the alarm is "in alarm" state, the defined actions would be taken place.
+
+
+EC2 console >> Auto scaling groups >> dynamic-asg  >> **Automatic scaling**  tab >> Create dynamic scaling policy
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/54ff3211-b5bf-46f7-b667-ef2e26b1dcc2)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/79092f9a-123e-41c0-a63f-bdcf3469b789)
+
+
+Create dynamic scaling policy
+
+Policy type : simple scaling
+
+Scaling policy name : Scale-Out-Policy
+
+CloudWatch alarm : Load_Spike_Alarm
+
+
+Take the action : Add and 1 capacity units
+
+and then wait 300 (default) seconds before allowing another scaling activity
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/60e3a3ba-3d0b-4433-8fe0-49aee37b833a)
 
 
