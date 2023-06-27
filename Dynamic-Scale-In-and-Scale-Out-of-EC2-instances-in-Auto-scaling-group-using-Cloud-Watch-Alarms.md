@@ -251,19 +251,41 @@ Conditions
 
 Threshold type : Static
 
-Whenever CPU Utilization is Greater/Equal than 50%
+Whenever CPU Utilization is Greater/Equal than 50% (any percentage as per your requirement) - This decides when the average CPU usage exceeds 50%, Auto scaling group will add an instance
 
 Additional configuration
 
 Datapoints to alarm 3 out of 4
 
-Missing data treatment 
+Missing data treatment : Treat missing data as missing
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d1a57bbe-9b0c-430d-b6ff-afb6618751dd)
+
+
+
+Notification
+
+Alarm state trigger  In alarm
+
+Send a notification to the following SNS topic : Create a new topic. If you have already, select that one
+
+Create a New topic : Load_Spike_Alarm
+
+Email ID : your email ID
+
+Click on Create topic 
+
+Click Next
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/0d0d538a-fd9e-452e-9a38-d748b87e290b)
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d6134d3a-5b8f-4e48-8a98-d1c7650d685e)
 
-![image](https://github.com/chandika-git/AWSprojects/assets/97661137/47b1a1d5-7587-4ebf-b2bc-09fb689ae84f)
+
+
+
+Click Next
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1748ea98-324c-45de-a78d-d2e61d75b3a7)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/7bb33895-0859-4584-9729-4414b04f0e24)
 
