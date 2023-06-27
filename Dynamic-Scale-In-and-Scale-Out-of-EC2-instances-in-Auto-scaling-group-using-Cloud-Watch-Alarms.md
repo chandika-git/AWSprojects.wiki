@@ -431,24 +431,92 @@ and then wait 300 (default) seconds before allowing another scaling activity
 
 # Step 6 : Add another Dynamic Scaling Policy (Scale-In-Policy) to ASG when Load_Normal_Alarm rise
 
+
+We are adding the second policy to automatically reduce an instance from the auto scaling group when the load comes to normal.
+
+
+EC2 console >> Auto scaling groups >> dynamic-asg  >> **Automatic scaling**  tab >> Create dynamic scaling policy
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/db84a485-b765-4c31-83ac-abecc658d610)
+
+
+Create dynamic scaling policy
+
+Policy type : simple scaling
+
+Scaling policy name : Scale-In-Policy
+
+CloudWatch alarm : Load_Normal_Alarm
+
+
+Take the action : Remove and 1 capacity units
+
+and then wait 300 (default) seconds before allowing another scaling activity
+
+Click on Create
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/bdab59d9-0e8f-4369-a35d-c46519d32be2)
+
+Under Automatic scaling tab of the ASG, we could see 2 dynamic policies are attached to the ASG
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/936bd96b-e6cb-457d-9718-77c21b37f0c2)
 
 
 # Step 7 : Understanding how ASG's dynamic scaling add instances as per the load of the ASG
 
+
+Manually, increasing the CPU usage by stressing the CPU for 5 minutes
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4b4a0f56-b5df-485c-98b3-b6a9ed9f05d6)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c50f9daa-d0db-4ddf-a641-58509562763d)
+
+We could see Load_Spike_Alarm is In Alarm status which would trigger Scale-Out-Policy dynamic policy. hence auto scaling group add one more instance to the fleet.
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/4cf21de8-65b5-4409-87aa-06b9477bfc6a)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/d8da55ca-671c-49fe-957a-64ecd3d898c2)
+
+Auto scaling group added one more instance to it. While adding it also make sure that the maximum capacity is not exceeded. 
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/9aea91a5-87ff-472e-9fa7-2ce9135a2b2e)
+
+
+SNS topic that we created would when the Load_Spike_Alarm is In Alarm status and notification received as a result of load spike
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/74e4fd5f-b111-4066-91f5-2b5f97b7c017)
+
+
+After 5 min of stressing the CPU, both the alarms are in ok status
+
+
+
 
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/e93a24ab-8d47-4a30-a613-7e2c38265a18)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/a76c5784-f2f3-4d11-b8f2-d78f7af438db)
+
+
+Now CPU utilization would become to normal less than 30% if there is load. As the load is normal less than 30%, Load_Normal_Alarm is in alarm status and Scale-In-Policy dynamic policy would be triggered by the alarm. 
+
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b7b9f54a-825a-49ba-a192-319a461fedb0)
+
+Auto scaling group is terminating an instance as defined in the scaling policy Scale-In-Policy when  Load_Normal_Alarm is in alarm status
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/b9c9dde1-dd17-4e7e-ad45-f51e18761590)
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/c059db82-0a0e-44d1-9852-09ba6abecf62)
+
+
+SNS topic that we created would when the Load_Normal_Alarm is In Alarm status and notification received as a result of load normal
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/065480ab-3337-49f6-96e1-5cd42124aac7)
+
+
+Activity tab of  auto scaling group shows an instance launch and instance termination as a result of demonstrating 2 alarms when the load exceeds 50% and when the load reaches below 30%.
+
+
 ![image](https://github.com/chandika-git/AWSprojects/assets/97661137/1de3c2f2-8187-4af2-a55a-2d678b2267a6)
+
+
+Hope you find the article useful ! Thank you !!
