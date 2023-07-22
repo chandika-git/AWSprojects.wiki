@@ -321,7 +321,7 @@ The usable space is the file system space. Hence we need to increase the partiti
 
 
 
-`lsblk -f` command is used to identify the file system type of the disk volume.  Since the root volume is of xfs type, we need to use `xfs growfs -d /`. It is used to increase the file system size
+`lsblk -f` command is used to identify the file system type of the disk volume.  Since the root volume is of xfs type, we need to use `xfs_growfs -d /`. It is used to increase the file system size
 
 `lsblk & df -h` shows the increased size (10GB) now.
 
